@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Intern Hunter - Remote Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-panel:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #38bdf8;
+            transition: width 0.3s;
+        }
+        .nav-btn.active::after { width: 100%; }
+        .nav-btn.active { color: #38bdf8; }
+
+        .tier-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .tier-easy { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+        .tier-med { background: #422006; color: #facc15; border: 1px solid #d97706; }
+        .tier-hard { background: #450a0a; color: #f87171; border: 1px solid #dc2626; }
+
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        
+        /* Neon Button for Links */
+        .portal-btn {
+            background: linear-gradient(45deg, #2563eb, #3b82f6);
+            border: none;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+        }
+        .portal-btn:hover {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="border-b border-slate-700 bg-slate-900/80 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-satellite-dish text-sky-400 text-xl"></i>
+                    <span class="text-xl font-bold text-white tracking-tight">Remote<span class="text-sky-400">Hunter</span></span>
+                </div>
+                <div class="hidden sm:flex space-x-8">
+                    <button onclick="navigate('tiers')" id="nav-tiers" class="nav-btn active px-1 py-2 font-medium text-slate-300 hover:text-white">Peta Peluang</button>
+                    <button onclick="navigate('salary')" id="nav-salary" class="nav-btn px-1 py-2 font-medium text-slate-300 hover:text-white">Cek Gaji ($)</button>
+                    <button onclick="navigate('portals')" id="nav-portals" class="nav-btn px-1 py-2 font-medium text-slate-300 hover:text-white">Portal Rahasia 🔗</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-6xl">
+
+        <!-- VIEW 1: OPPORTUNITY TIERS (The Strategy) -->
+        <div id="view-tiers" class="view-section animate-fade-in space-y-8">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Pilih Medan Perang Lu</h1>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Karena Inggris lu "ngaco" & mau remote, urutan ini disusun dari yang <strong>paling gampang ditembus</strong> sampai yang butuh skill dewa.
+                </p>
+            </div>
+
+            <!-- Tier 1: Malaysia (Easiest) -->
+            <div class="glass-panel rounded-xl p-6 relative overflow-hidden group cursor-pointer" onclick="showDetail('my')">
+                <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-map-location-dot text-6xl text-emerald-500"></i>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="flex-shrink-0 text-center w-full md:w-auto">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 border-2 border-emerald-500 flex items-center justify-center text-2xl mx-auto">🇲🇾</div>
+                        <span class="tier-badge tier-easy mt-2 inline-block">Tier 1: Easy</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold text-white">Malaysia & Brunei</h3>
+                        <p class="text-sm text-slate-400 mt-1">"Tetangga Serumpun". Budaya kerja mirip, banyak yang paham Melayu/Indo dikit-dikit.</p>
+                        <div class="mt-4 flex gap-4 text-xs font-mono">
+                            <div class="text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Inggris: Basic OK</div>
+                            <div class="text-emerald-400"><i class="fa-solid fa-check mr-1"></i>Saingan: Sedikit</div>
+                            <div class="text-yellow-400"><i class="fa-solid fa-wallet mr-1"></i>Gaji: Medium</div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-emerald-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 2: Singapore (The Gold Mine) -->
+            <div class="glass-panel rounded-xl p-6 relative overflow-hidden group cursor-pointer" onclick="showDetail('sg')">
+                <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-building-columns text-6xl text-amber-500"></i>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="flex-shrink-0 text-center w-full md:w-auto">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 border-2 border-amber-500 flex items-center justify-center text-2xl mx-auto">🇸🇬</div>
+                        <span class="tier-badge tier-med mt-2 inline-block">Tier 2: Medium</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold text-white">Singapura (Remote)</h3>
+                        <p class="text-sm text-slate-400 mt-1">Pusat duit Asia Tenggara. Mereka cari talent Indo karena "Murah & Jago".</p>
+                        <div class="mt-4 flex gap-4 text-xs font-mono">
+                            <div class="text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Inggris: Wajib Pasif Lancar</div>
+                            <div class="text-emerald-400"><i class="fa-solid fa-bolt mr-1"></i>Peluang: Tinggi (via Agency)</div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 3: Global/US (Hard Mode) -->
+            <div class="glass-panel rounded-xl p-6 relative overflow-hidden group cursor-pointer" onclick="showDetail('us')">
+                <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-earth-americas text-6xl text-rose-500"></i>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="flex-shrink-0 text-center w-full md:w-auto">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 border-2 border-rose-500 flex items-center justify-center text-2xl mx-auto">🌎</div>
+                        <span class="tier-badge tier-hard mt-2 inline-block">Tier 3: Hard</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold text-white">Global Startups (US/Europe)</h3>
+                        <p class="text-sm text-slate-400 mt-1">Gaji dollar, tapi timezone kebalik & saingan seluruh dunia.</p>
+                        <div class="mt-4 flex gap-4 text-xs font-mono">
+                            <div class="text-rose-400"><i class="fa-solid fa-xmark mr-1"></i>Inggris: Wajib Debat</div>
+                            <div class="text-rose-400"><i class="fa-solid fa-clock mr-1"></i>Jam Kerja: Malam</div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-rose-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Modal Area (Dynamic Content) -->
+            <div id="tier-detail" class="hidden glass-panel p-6 rounded-xl border-l-4 border-sky-500 animate-pulse-once">
+                <h4 id="detail-title" class="text-lg font-bold text-white mb-2"></h4>
+                <p id="detail-desc" class="text-sm text-slate-300 mb-4"></p>
+                <div class="bg-slate-900/50 p-4 rounded-lg">
+                    <strong class="text-sky-400 text-xs uppercase">Cheat Sheet Masuk Sini:</strong>
+                    <ul id="detail-tips" class="list-disc list-inside text-sm text-slate-400 mt-2 space-y-1"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: SALARY (The Motivation) -->
+        <div id="view-salary" class="view-section hidden space-y-8">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-white">Estimasi Gaji Remote Intern</h2>
+                <p class="text-slate-400 text-sm">Kenapa lu harus capek-capek cari di luar? Ini jawabannya.</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-xl">
+                <div class="chart-container">
+                    <canvas id="salaryChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-slate-500 mt-4">*Estimasi per bulan (Dikonversi ke IDR). Rate bisa beda tergantung skill.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-800 p-4 rounded-lg text-center">
+                    <div class="text-xs text-slate-400">Lokal (Indo)</div>
+                    <div class="text-xl font-bold text-slate-200">Rp 1-3 Jt</div>
+                    <div class="text-[10px] text-slate-500">Uang saku doang</div>
+                </div>
+                <div class="bg-emerald-900/30 border border-emerald-800 p-4 rounded-lg text-center">
+                    <div class="text-xs text-emerald-400">Malaysia (Remote)</div>
+                    <div class="text-xl font-bold text-emerald-300">Rp 5-9 Jt</div>
+                    <div class="text-[10px] text-emerald-500">Gaji Junior Indo</div>
+                </div>
+                <div class="bg-amber-900/30 border border-amber-800 p-4 rounded-lg text-center">
+                    <div class="text-xs text-amber-400">Singapore (Remote)</div>
+                    <div class="text-xl font-bold text-amber-300">Rp 10-20 Jt</div>
+                    <div class="text-[10px] text-amber-500">Auto Kaya</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: PORTALS (The Links) -->
+        <div id="view-portals" class="view-section hidden space-y-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Portal "Rahasia" Lowongan</h2>
+                <p class="text-slate-400 text-sm">Jangan cari di LinkedIn (terlalu crowded). Cari di "Kandang" Tech Startup.</p>
+            </div>
+
+            <!-- Portal List -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- SECTION: MALAYSIA & BRUNEI -->
+                <div class="md:col-span-2 mt-2">
+                    <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-flag"></i> Malaysia & Brunei (Tier 1 - Easiest)</h3>
+                    <p class="text-xs text-slate-500">Bahasa mirip, budaya kerja nyambung. Gaji intern: RM 1,500-3,000 (~Rp 5-10jt)</p>
+                </div>
+
+                <!-- 1. Glints & TechInAsia (ASEAN) -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🌏</span>
+                            <h3 class="font-bold text-white">Tech In Asia & Glints</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Singapore, Indo, Malaysia.<br>
+                            Di sini banyak startup SG yang cari "Remote Indonesia".
+                        </p>
+                        <div class="bg-slate-900 p-3 rounded text-xs font-mono text-sky-300 mb-4">
+                            Filter: "Remote" + "Internship" + Location "Singapore/Malaysia"
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="https://www.techinasia.com/jobs" target="_blank" class="w-full"><button class="portal-btn text-white px-4 py-2 rounded text-sm w-full font-bold">TechInAsia Jobs</button></a>
+                        <a href="https://glints.com/sg" target="_blank" class="w-full"><button class="bg-slate-700 text-white px-4 py-2 rounded text-sm w-full">Glints SG</button></a>
+                    </div>
+                </div>
+
+                <!-- 2. JobStreet Malaysia -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🇲🇾</span>
+                            <h3 class="font-bold text-white">JobStreet Malaysia</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Malaysia (KL, Cyberjaya, Penang).<br>
+                            Portal terbesar di MY. Cari: "Frontend Internship" atau "React Intern".
+                        </p>
+                    </div>
+                    <a href="https://www.jobstreet.com.my/frontend-internship-jobs" target="_blank" class="w-full"><button class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded text-sm w-full font-bold">JobStreet MY</button></a>
+                </div>
+
+                <!-- 3. Indeed Malaysia -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">💼</span>
+                            <h3 class="font-bold text-white">Indeed Malaysia</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Malaysia (Semua Negeri).<br>
+                            Agregator job terbesar dunia. Filter: "Remote" + "Internship".
+                        </p>
+                    </div>
+                    <a href="https://my.indeed.com/jobs?q=frontend+intern&l=Remote" target="_blank" class="w-full"><button class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Indeed MY</button></a>
+                </div>
+
+                <!-- 4. Wobb Malaysia -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🎯</span>
+                            <h3 class="font-bold text-white">Wobb Malaysia</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Malaysia Startups & SME.<br>
+                            Platform khusus intern & fresh grad. Banyak tech company lokal.
+                        </p>
+                    </div>
+                    <a href="https://wobb.my/jobs?q=frontend" target="_blank" class="w-full"><button class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Wobb MY</button></a>
+                </div>
+
+                <!-- SECTION: SINGAPORE -->
+                <div class="md:col-span-2 mt-6">
+                    <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2"><i class="fa-solid fa-building"></i> Singapore (Tier 2 - Medium)</h3>
+                    <p class="text-xs text-slate-500">Pusat tech Asia. Gaji intern: SGD 800-2,000 (~Rp 10-25jt). Wajib remote/contractor!</p>
+                </div>
+
+                <!-- 5. NodeFlair Singapore -->
+                <div class="glass-panel p-6 rounded-xl border border-amber-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">⚡</span>
+                            <h3 class="font-bold text-white">NodeFlair Singapore</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Singapore Tech Companies.<br>
+                            Platform khusus tech jobs di SG. Banyak startup fintech & SaaS.
+                        </p>
+                        <div class="bg-slate-900 p-3 rounded text-xs font-mono text-amber-300 mb-4">
+                            Tips: Filter "Remote" atau cari yang tulis "APAC timezone".
+                        </div>
+                    </div>
+                    <a href="https://nodeflair.com/jobs?query=frontend+intern" target="_blank" class="w-full"><button class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded text-sm w-full font-bold">NodeFlair SG</button></a>
+                </div>
+
+                <!-- 6. MyCareersFuture Singapore -->
+                <div class="glass-panel p-6 rounded-xl border border-amber-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🏛️</span>
+                            <h3 class="font-bold text-white">MyCareersFuture SG</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Singapore (Official Gov Portal).<br>
+                            Portal resmi pemerintah SG. Banyak company besar pasang iklan di sini.
+                        </p>
+                    </div>
+                    <a href="https://www.mycareersfuture.gov.sg/search?search=frontend%20intern&sortBy=new_posting_date" target="_blank" class="w-full"><button class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded text-sm w-full font-bold">MyCareersFuture</button></a>
+                </div>
+
+                <!-- 7. Glints Singapore -->
+                <div class="glass-panel p-6 rounded-xl border border-amber-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🇸🇬</span>
+                            <h3 class="font-bold text-white">Glints Singapore</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Singapore Startups.<br>
+                            Platform hiring terpopuler di SG untuk intern. Filter lokasi "Singapore".
+                        </p>
+                    </div>
+                    <a href="https://glints.com/sg/opportunities/jobs/explore?keyword=frontend+intern&country=SG" target="_blank" class="w-full"><button class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Glints SG</button></a>
+                </div>
+
+                <!-- 8. LinkedIn Jobs SG -->
+                <div class="glass-panel p-6 rounded-xl border border-amber-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">💼</span>
+                            <h3 class="font-bold text-white">LinkedIn Jobs SG</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Enterprise & MNC di Singapore.<br>
+                            Crowded tapi tetap worth it. Gunakan fitur "Easy Apply".
+                        </p>
+                    </div>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Singapore&f_WT=2" target="_blank" class="w-full"><button class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded text-sm w-full font-bold">LinkedIn SG</button></a>
+                </div>
+
+                <!-- SECTION: US & GLOBAL -->
+                <div class="md:col-span-2 mt-6">
+                    <h3 class="text-lg font-bold text-rose-400 flex items-center gap-2"><i class="fa-solid fa-globe"></i> US & Global (Tier 3 - Hard Mode)</h3>
+                    <p class="text-xs text-slate-500">Gaji intern: $1,500-4,000/bulan (~Rp 25-65jt). Butuh Inggris lancar & timezone malam!</p>
+                </div>
+
+                <!-- 9. Wellfound (Global/US) -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🚀</span>
+                            <h3 class="font-bold text-white">Wellfound (AngelList)</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> US & Global Startups.<br>
+                            Ini <em>Holy Grail</em> buat startup. Mereka gak peduli ijazah, cuma liat skill.
+                        </p>
+                        <div class="bg-slate-900 p-3 rounded text-xs font-mono text-rose-300 mb-4">
+                            Tips: Profile harus bahasa Inggris 100%. Upload project React/Next.js terbaik lu.
+                        </div>
+                    </div>
+                    <a href="https://wellfound.com/role/r/frontend-developer-intern" target="_blank" class="w-full"><button class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Wellfound</button></a>
+                </div>
+
+                <!-- 10. Y Combinator Jobs -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🦄</span>
+                            <h3 class="font-bold text-white">Y Combinator Jobs</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> The Best Startups in the World.<br>
+                            Perusahaan YC terkenal: Stripe, Airbnb, DoorDash, Dropbox.
+                        </p>
+                    </div>
+                    <a href="https://www.ycombinator.com/jobs/role/frontend-engineer" target="_blank" class="w-full"><button class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded text-sm w-full font-bold">YC Jobs</button></a>
+                </div>
+
+                <!-- 11. Remote OK -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🌍</span>
+                            <h3 class="font-bold text-white">RemoteOK</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> 100% Remote Companies Worldwide.<br>
+                            Khusus remote jobs. Filter "Frontend" + toggle "Entry Level".
+                        </p>
+                    </div>
+                    <a href="https://remoteok.com/remote-frontend-jobs" target="_blank" class="w-full"><button class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded text-sm w-full font-bold">RemoteOK</button></a>
+                </div>
+
+                <!-- 12. Turing -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">🤖</span>
+                            <h3 class="font-bold text-white">Turing</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> US Companies (Remote Contractor).<br>
+                            Platform matching developer global ke company US. Ada coding test.
+                        </p>
+                    </div>
+                    <a href="https://www.turing.com/remote-developer-jobs/frontend" target="_blank" class="w-full"><button class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Turing</button></a>
+                </div>
+
+                <!-- 13. We Work Remotely -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">💻</span>
+                            <h3 class="font-bold text-white">We Work Remotely</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Remote-First Companies (US/EU).<br>
+                            Salah satu portal remote terbesar. Banyak frontend roles.
+                        </p>
+                    </div>
+                    <a href="https://weworkremotely.com/categories/remote-front-end-programming-jobs" target="_blank" class="w-full"><button class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded text-sm w-full font-bold">WWR Jobs</button></a>
+                </div>
+
+                <!-- 14. Toptal -->
+                <div class="glass-panel p-6 rounded-xl border border-rose-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-2xl">💎</span>
+                            <h3 class="font-bold text-white">Toptal</h3>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">
+                            <strong>Target:</strong> Top 3% Developers Only.<br>
+                            Elite platform. Screening ketat tapi gaji fantastis kalau lolos.
+                        </p>
+                        <div class="bg-slate-900 p-3 rounded text-xs font-mono text-rose-300 mb-4">
+                            Warning: Butuh pengalaman & skill tinggi. Bukan buat pemula.
+                        </div>
+                    </div>
+                    <a href="https://www.toptal.com/developers" target="_blank" class="w-full"><button class="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded text-sm w-full font-bold">Toptal</button></a>
+                </div>
+            </div>
+
+            <!-- Warning Footer -->
+            <div class="bg-yellow-900/20 border border-yellow-700/50 p-4 rounded-lg mt-8 flex gap-3 items-center">
+                <i class="fa-solid fa-triangle-exclamation text-yellow-500 text-xl"></i>
+                <p class="text-xs text-yellow-200">
+                    <strong>PENTING:</strong> Jangan lamar sebagai "Employee" karena urusan Visa. Lamar sebagai <strong>"Contractor"</strong> atau <strong>"Freelance Intern"</strong>. Bilang aja: <em>"I can work remotely using a contractor agreement (invoice based), so no visa needed."</em>
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigate(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`nav-${viewId}`).classList.add('active');
+        }
+
+        // --- Tier Details Data ---
+        const tierData = {
+            my: {
+                title: "Strategi Malaysia / Brunei (Tier 1)",
+                desc: "Ini pintu masuk termudah. Banyak perusahaan software house di KL melayani klien global tapi timnya serumpun.",
+                tips: [
+                    "Buka Jobstreet Malaysia atau Glints.",
+                    "Filter lokasi: Kuala Lumpur / Selangor.",
+                    "Di CV, tulis: 'Open for Remote Internship from Indonesia'.",
+                    "Interview biasanya pakai campuran Inggris-Melayu."
+                ]
+            },
+            sg: {
+                title: "Strategi Singapura (Tier 2)",
+                desc: "Singapura mahal biaya hidupnya, jadi mereka SUKA hire remote intern dari Indo karena lebih hemat buat mereka, tapi gede buat kita.",
+                tips: [
+                    "Wajib punya Portfolio Live (Vercel link).",
+                    "Jangan lamar lewat portal corporate bank besar (DBS/UOB) -> pasti tolak Visa.",
+                    "Lamar ke 'Early Stage Startup' di TechInAsia.",
+                    "Tawarkan diri sebagai 'Remote Contractor' untuk hindari ribet HR."
+                ]
+            },
+            us: {
+                title: "Strategi Global / US (Tier 3)",
+                desc: "Hanya untuk yang nekat & skill tinggi. Saingan lu orang India & Eropa Timur.",
+                tips: [
+                    "Pakai Wellfound (AngelList).",
+                    "Cari startup yang tulisannya 'Remote - Worldwide'.",
+                    "Harus berani kerja shift malam (EST/PST timezone).",
+                    "Portfolio harus pake TypeScript."
+                ]
+            }
+        };
+
+        function showDetail(country) {
+            const data = tierData[country];
+            const detailBox = document.getElementById('tier-detail');
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-desc').innerText = data.desc;
+            
+            const list = document.getElementById('detail-tips');
+            list.innerHTML = '';
+            data.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.innerText = tip;
+                list.appendChild(li);
+            });
+
+            detailBox.classList.remove('hidden');
+            detailBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+
+        // --- Salary Chart Logic ---
+        const ctx = document.getElementById('salaryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Indo (Local)', 'Malaysia (Remote)', 'Singapore (Remote)', 'US (Remote)'],
+                datasets: [{
+                    label: 'Estimasi Gaji Intern (Juta Rupiah/Bulan)',
+                    data: [2.5, 7, 15, 25],
+                    backgroundColor: [
+                        'rgba(148, 163, 184, 0.5)', // Slate
+                        'rgba(16, 185, 129, 0.6)', // Emerald
+                        'rgba(245, 158, 11, 0.6)', // Amber
+                        'rgba(244, 63, 94, 0.6)'   // Rose
+                    ],
+                    borderColor: [
+                        'rgba(148, 163, 184, 1)',
+                        'rgba(16, 185, 129, 1)',
+                        'rgba(245, 158, 11, 1)',
+                        'rgba(244, 63, 94, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#e2e8f0', font: { weight: 'bold' } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Rp ${context.raw} Juta / Bulan (Est)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+    
+    <!-- Chosen Palette: Dark Mode (Slate 900) for "Hacker/Dev" vibes. 
+         Accents: Emerald (Malaysia/Easy), Amber (SG/Medium), Rose (US/Hard), Sky Blue (Tech).
+    -->
+
+    <!-- Application Structure Plan:
+        1. Tiers (Strategy Map): Shows user exactly where to start (Malaysia) vs where to dream (US). Interactive cards reveal specific strategies.
+        2. Salary (Chart): Visual motivation showing the jump from 2.5jt (Indo) to 15jt (SG) to justify the effort.
+        3. Portals (Link Hub): The core answer. Provides exact platform names (Wellfound, TechInAsia) tailored to the region.
+        Flow: Strategy -> Motivation -> Execution (Links).
+    -->
+
+    <!-- Visualization & Content Choices:
+        1. Glassmorphism UI: Modern, tech-focused look suitable for a "Global Hunter" theme.
+        2. Tier Badges: Gamified difficulty levels (Easy/Medium/Hard) to help user self-select based on their confidence.
+        3. Bar Chart: Simple comparison for salary impact.
+        NO SVG/Mermaid. FontAwesome icons used.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Floating Button Back to Home -->
+    <a href="index.html" title="Kembali ke Home" class="fixed bottom-6 left-6 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-110 transition-transform z-50 bg-gradient-to-br from-red-500 to-red-700 border-2 border-red-400">
+        <i class="fa-solid fa-arrow-left text-white"></i>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalur Ninja Frontend 2026 - Indonesia Edition (V2)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for Icons (No SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .card-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            margin: 0 auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        
+        .nav-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* Badge styles */
+        .badge-difficulty {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-blue-600"><i class="fa-solid fa-code"></i> Frontend<span class="text-gray-800">Reality</span></span>
+                </div>
+                <div class="hidden sm:flex space-x-8 items-center">
+                    <button onclick="navigate('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-900">Market Radar</button>
+                    <!-- NEW TAB -->
+                    <button onclick="navigate('projects')" id="nav-projects" class="nav-btn nav-active px-3 py-2 text-sm font-medium text-gray-900">Portfolio Ideas <span class="bg-red-500 text-white text-[10px] px-1 rounded ml-1">HOT</span></button>
+                    <button onclick="navigate('roadmap')" id="nav-roadmap" class="nav-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-900">Roadmap</button>
+                    <button onclick="navigate('hacks')" id="nav-hacks" class="nav-btn px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-900">Hacks</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- Intro Section for Projects -->
+        <div id="intro-text" class="mb-8 text-center hidden">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Apa yang Dicari Perusahaan?</h1>
+        </div>
+
+        <!-- VIEW: PROJECTS (THE ANSWER TO YOUR QUESTION) -->
+        <div id="view-projects" class="view-section animate-fade-in space-y-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Ide "Real Case" Project</h1>
+                <p class="text-gray-600 mt-2">Lupakan To-Do List. Ini 3 jenis project yang sering dikasih HRD sebagai "Take Home Test" atau Technical Interview.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: E-Commerce -->
+                <div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col h-full border-t-4 border-blue-500">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-blue-100 text-blue-800 badge-difficulty">Level: Intermediate</div>
+                            <i class="fa-solid fa-cart-shopping text-2xl text-blue-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">1. Mini Online Shop</h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Bukan cuma nampilin barang. Challenge-nya adalah simulasi transaksi dan filter data.
+                        </p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-xs text-gray-500 uppercase mb-2">Fitur Wajib (Biar dilirik):</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span>Fetch data barang dari API public.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Filter Kategori:</strong> (Misal: Klik "Electronics" cuma muncul elektronik).</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Keranjang Belanja:</strong> Tambah item, hitung total harga otomatis.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-500">Tech Stack:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">React JS</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Context API (State)</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Tailwind</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t border-gray-100">
+                        <p class="text-xs text-gray-500 mb-1">Sumber Data (Gratis):</p>
+                        <code class="text-xs bg-gray-200 px-2 py-1 rounded block w-full text-center select-all cursor-pointer hover:bg-gray-300">fakestoreapi.com</code>
+                    </div>
+                </div>
+
+                <!-- Project 2: Movie Database -->
+                <div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col h-full border-t-4 border-purple-500">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-purple-100 text-purple-800 badge-difficulty">Level: Advanced Logic</div>
+                            <i class="fa-solid fa-film text-2xl text-purple-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">2. Movie/Anime Search</h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Fokus di handling API yang kompleks, search logic, dan navigasi detail.
+                        </p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-xs text-gray-500 uppercase mb-2">Fitur Wajib:</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Search Bar:</strong> Real-time search (pake Debounce biar gak spam API).</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Dynamic Routing:</strong> Klik poster -> pindah ke halaman detail movie itu.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Pagination:</strong> Load more / Halaman 1, 2, 3.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-500">Tech Stack:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">React Router</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Axios</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Async/Await</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t border-gray-100">
+                        <p class="text-xs text-gray-500 mb-1">Sumber Data (Gratis):</p>
+                        <code class="text-xs bg-gray-200 px-2 py-1 rounded block w-full text-center select-all cursor-pointer hover:bg-gray-300">themoviedb.org (TMDB API)</code>
+                    </div>
+                </div>
+
+                <!-- Project 3: Dashboard/Admin -->
+                <div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col h-full border-t-4 border-orange-500">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="bg-orange-100 text-orange-800 badge-difficulty">Level: Layout Master</div>
+                            <i class="fa-solid fa-chart-pie text-2xl text-orange-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">3. Admin Dashboard</h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Perusahaan butuh internal tools. Ini nunjukin skill layouting & data viz lu jago.
+                        </p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-bold text-xs text-gray-500 uppercase mb-2">Fitur Wajib:</h4>
+                            <ul class="text-sm text-gray-700 space-y-2">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Responsive Sidebar:</strong> Bisa hide/show di mobile.</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>CRUD Table:</strong> Tabel data user yang bisa di-Edit & Delete (Simulasi aja).</span></li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-2"></i> <span><strong>Chart:</strong> Tampilin grafik simple (Pake Chart.js).</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold text-gray-500">Tech Stack:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">CSS Grid/Flex</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Chart.js</span>
+                                <span class="px-2 py-1 bg-gray-100 text-xs rounded">Local Storage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 border-t border-gray-100">
+                        <p class="text-xs text-gray-500 mb-1">Sumber Data:</p>
+                        <code class="text-xs bg-gray-200 px-2 py-1 rounded block w-full text-center select-all cursor-pointer hover:bg-gray-300">Mock Data (JSON bikin sendiri)</code>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Warning Section -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg mt-8">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation text-yellow-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-yellow-700">
+                            <strong>Kenapa To-Do List Gak Cukup?</strong>
+                            <br>
+                            To-Do List cuma mainin logika lokal. Perusahaan mau liat lu bisa "ngobrol" sama Server/Backend (API). Kalau lu bisa bikin salah satu dari 3 project di atas, lu udah selangkah lebih maju dari lulusan bootcamp biasa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: DASHBOARD (Market Radar) -->
+        <div id="view-dashboard" class="view-section hidden space-y-8">
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fa-solid fa-circle-info text-blue-500"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-blue-700">
+                            <strong>Market Radar 2026:</strong> Apa yang laku keras di Indonesia?
+                            Ganti filter untuk lihat bedanya Startup vs Corporate.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800">Tech Stack Demand</h2>
+                        <select id="market-filter" class="bg-gray-100 border border-gray-300 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5">
+                            <option value="startup">Startup / Tech Company</option>
+                            <option value="agency">Agency / Corporate</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl card-shadow flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Insight Penting</h3>
+                    <div id="insight-content" class="space-y-4">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: ROADMAP -->
+        <div id="view-roadmap" class="view-section hidden space-y-8">
+             <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-xl font-bold mb-4">The Real Roadmap</h2>
+                <p class="text-gray-600 text-sm mb-6">Klik untuk melihat detail per fase.</p>
+                
+                <div class="space-y-4">
+                    <!-- Step 1 -->
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50" onclick="toggleAccordion('step1')">
+                        <div class="flex justify-between items-center font-bold text-gray-800">
+                            <span>1. HTML & CSS (Basics)</span>
+                            <i id="icon-step1" class="fa-solid fa-chevron-down text-gray-400"></i>
+                        </div>
+                        <div id="content-step1" class="hidden mt-3 text-sm text-gray-600 border-t pt-3">
+                            <p>Jangan cuma hafal tag. Pahami <strong>Flexbox, Grid, dan Semantic HTML</strong>. Ini pondasi layout.</p>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50" onclick="toggleAccordion('step2')">
+                        <div class="flex justify-between items-center font-bold text-gray-800">
+                            <span>2. JavaScript & DOM</span>
+                            <i id="icon-step2" class="fa-solid fa-chevron-down text-gray-400"></i>
+                        </div>
+                        <div id="content-step2" class="hidden mt-3 text-sm text-gray-600 border-t pt-3">
+                            <p>Ini kuncinya. Pelajari <strong>Fetch API (Async/Await)</strong>, ES6 Syntax (Map, Filter), dan Event Listener.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="border rounded-lg p-4 cursor-pointer hover:bg-gray-50 border-blue-200 bg-blue-50" onclick="toggleAccordion('step3')">
+                        <div class="flex justify-between items-center font-bold text-blue-800">
+                            <span>3. Modern Framework (React/Next)</span>
+                            <i id="icon-step3" class="fa-solid fa-chevron-down text-blue-400"></i>
+                        </div>
+                        <div id="content-step3" class="hidden mt-3 text-sm text-gray-700 border-t border-blue-200 pt-3">
+                            <p><strong>Components, State (Hooks), & Routing.</strong> Ini yang bikin codingan lu rapi dan bisa dipake di proyek besar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: HACKS -->
+        <div id="view-hacks" class="view-section hidden space-y-8">
+            <div class="bg-white p-6 rounded-xl card-shadow">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">English & Portfolio Hacks</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-blue-600 mb-2">Inggris "Ngaco"? No Problem.</h4>
+                        <ul class="text-sm text-gray-600 space-y-2 list-disc list-inside">
+                            <li>Fokus ke <strong>Keywords</strong>: "Error", "Return", "Props".</li>
+                            <li>Install <strong>Google Translate Extension</strong> di Chrome.</li>
+                            <li>Dokumentasi coding itu bahasa teknis, polanya selalu sama.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-green-600 mb-2">Checklist Portfolio</h4>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center"><input type="checkbox" checked disabled class="mr-2 text-green-500"> Link Demo Live (Vercel/Netlify)</li>
+                            <li class="flex items-center"><input type="checkbox" checked disabled class="mr-2 text-green-500"> Github Repository Rapi</li>
+                            <li class="flex items-center"><input type="checkbox" checked disabled class="mr-2 text-green-500"> Readme.md jelas (Cara install & Fitur)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigate(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active', 'text-gray-900');
+                btn.classList.add('text-gray-500');
+            });
+            document.getElementById(`nav-${viewId}`).classList.add('nav-active', 'text-gray-900');
+            document.getElementById(`nav-${viewId}`).classList.remove('text-gray-500');
+            
+            // Show/Hide Intro Text based on tab
+            const intro = document.getElementById('intro-text');
+            if (viewId === 'dashboard') {
+                intro.classList.remove('hidden');
+            } else {
+                intro.classList.add('hidden');
+            }
+        }
+
+        // --- Accordion Logic ---
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // --- Chart.js Logic (Market Radar) ---
+        // Same logic as before, ensuring it renders when tab is active
+        const ctx = document.getElementById('skillsChart').getContext('2d');
+        const dataSets = {
+            startup: {
+                label: 'Startup (Unicorn/Tech)',
+                data: [90, 85, 95, 70, 80, 60],
+                color: 'rgba(37, 99, 235, 0.2)',
+                borderColor: 'rgba(37, 99, 235, 1)',
+                insight: `<p class="text-gray-600 text-sm">Startup butuh <strong>React & Tailwind</strong>. Mereka mau lu bisa langsung lari kenceng bikin fitur.</p>`
+            },
+            agency: {
+                label: 'Agency / Corporate',
+                data: [75, 60, 50, 40, 70, 50],
+                color: 'rgba(16, 185, 129, 0.2)',
+                borderColor: 'rgba(16, 185, 129, 1)',
+                insight: `<p class="text-gray-600 text-sm">Agency butuh <strong>Basic HTML/CSS</strong> yang kuat buat handle macem-macem project klien.</p>`
+            }
+        };
+
+        let skillsChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['React.js', 'Tailwind', 'Next.js', 'TypeScript', 'Git', 'English Docs'],
+                datasets: [{
+                    label: dataSets.startup.label,
+                    data: dataSets.startup.data,
+                    backgroundColor: dataSets.startup.color,
+                    borderColor: dataSets.startup.borderColor,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { display: false } } }
+            }
+        });
+
+        document.getElementById('insight-content').innerHTML = dataSets.startup.insight;
+
+        document.getElementById('market-filter').addEventListener('change', function(e) {
+            const selected = e.target.value;
+            const newData = dataSets[selected];
+            skillsChart.data.datasets[0].label = newData.label;
+            skillsChart.data.datasets[0].data = newData.data;
+            skillsChart.data.datasets[0].backgroundColor = newData.color;
+            skillsChart.data.datasets[0].borderColor = newData.borderColor;
+            skillsChart.update();
+            document.getElementById('insight-content').innerHTML = newData.insight;
+        });
+
+    </script>
+    
+    <!-- Chosen Palette: Warm Neutral background, Corporate Blue for Primary actions, Purple/Orange for distinction in project types. -->
+    
+    <!-- Application Structure Plan:
+        1. Projects Tab (NEW, Default): Directly answers the user's "Real Case" question. Cards layout for readability. 
+           Focuses on 3 tangible ideas (Shop, Movie, Admin) with "Tech Stack" and "Free API" clearly listed.
+        2. Dashboard & Roadmap: Kept as secondary tabs for context (Market demand etc).
+        Flow: User lands on "Projects" -> Gets ideas -> Checks "Roadmap" to see prerequisite skills.
+    -->
+
+    <!-- Visualization & Content Choices:
+        1. Project Cards: Visual hierarchy with Icons + Title + Badge Difficulty. 
+           Includes "Fitur Wajib" checklist to give specific instruction on WHAT to build.
+        2. Tech Stack Tags: Small visual cues on what languages/libraries to use.
+        3. Copy-Paste API Links: Practical utility for the user to start immediately.
+        NO SVG/Mermaid. FontAwesome icons used.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Floating Button to Home -->
+    <a href="index.html" title="Back to Home" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:scale-110 transition-all z-50">
+        <i class="fa-solid fa-home"></i>
+    </a>
+
+</body>
+</html>
