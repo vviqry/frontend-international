@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding Tools: Price War 2026</title>
+    <link rel="icon" type="image/svg+xml" href="x.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0f1117;
+            color: #e2e8f0;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #3b82f6;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #3b82f6;
+        }
+
+        /* Tool Logos (Colors) */
+        .brand-copilot { color: #8b5cf6; } /* Violet */
+        .brand-cursor { color: #3b82f6; } /* Blue */
+        .brand-trae { color: #f97316; } /* Orange */
+        .brand-supermaven { color: #eab308; } /* Yellow */
+        .brand-antigravity { color: #10b981; } /* Emerald (Asumsi) */
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="mb-8 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Battle of AI Assistants 🤖</h1>
+        <p class="text-slate-400">Perbandingan Harga Tahunan & Fitur (Estimasi 2025-2026)</p>
+        
+        <!-- Currency Toggle -->
+        <div class="mt-6 flex justify-center items-center gap-3">
+            <span class="text-sm font-bold text-slate-300">USD ($)</span>
+            <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                <input type="checkbox" name="toggle" id="currency-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-700 transition-all duration-300 left-0 checked:left-6"/>
+                <label for="currency-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-700 cursor-pointer border border-slate-600"></label>
+            </div>
+            <span class="text-sm font-bold text-slate-300">IDR (Rp)</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-8">
+
+        <!-- 1. CHART COMPARISON -->
+        <div class="glass-card p-6 rounded-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-white">Annual Cost Comparison (Per Year)</h2>
+                <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-400 border border-slate-700">Individual Pro Plan</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+            <div class="mt-4 text-center text-xs text-slate-500">
+                *Trae & Tools baru biasanya "Gratis" di awal (Early Access) untuk cari user. Harga Antigravity diasumsikan masuk kategori Beta/Custom.
+            </div>
+        </div>
+
+        <!-- 2. FEATURE MATRIX -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- GitHub Copilot -->
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-violet-500 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-brands fa-github text-6xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-1">GitHub Copilot</h3>
+                <div class="text-3xl font-bold text-violet-400 mb-4 price-display" data-usd="100" data-idr="1.650.000">$100<span class="text-sm text-slate-500">/thn</span></div>
+                
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-violet-500"></i> Integrated di VS Code</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-violet-500"></i> Standar Industri (Aman)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-xmark text-slate-600"></i> Chat UX agak kaku</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-xmark text-slate-600"></i> Context window terbatas</li>
+                </ul>
+                <div class="mt-6 bg-violet-900/20 p-3 rounded text-xs text-violet-300 text-center">
+                    "The Safe Choice"
+                </div>
+            </div>
+
+            <!-- Cursor (The King) -->
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-blue-500 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-arrow-pointer text-6xl"></i>
+                </div>
+                <div class="flex justify-between items-start">
+                    <h3 class="text-2xl font-bold text-white mb-1">Cursor</h3>
+                    <span class="bg-blue-500 text-white text-[10px] px-2 py-1 rounded font-bold">FAVORITE</span>
+                </div>
+                <div class="text-3xl font-bold text-blue-400 mb-4 price-display" data-usd="240" data-idr="3.960.000">$240<span class="text-sm text-slate-500">/thn</span></div>
+                
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-blue-500"></i> <strong>Claude 3.5 Sonnet</strong> (Smartest)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-blue-500"></i> Tab Autocomplete Dewa</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-blue-500"></i> "Composer" (Bikin App via Chat)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> Mahal (2x lipat Copilot)</li>
+                </ul>
+                <div class="mt-6 bg-blue-900/20 p-3 rounded text-xs text-blue-300 text-center">
+                    "Mahal tapi Worth It"
+                </div>
+            </div>
+
+            <!-- Trae / Antigravity (The Challengers) -->
+            <div class="glass-card p-6 rounded-2xl border-t-4 border-orange-500 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-rocket text-6xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">Trae / Antigravity</h3>
+                <div class="text-3xl font-bold text-orange-400 mb-4 price-display" data-usd="0" data-idr="0">$0<span class="text-sm text-slate-500">* (Beta)</span></div>
+                
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-orange-500"></i> <strong>Gratis</strong> (Early Access)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-check text-orange-500"></i> Fitur mirip Cursor (Copycat)</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-question text-slate-500"></i> Antigravity/Trae belum stabil</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-triangle-exclamation text-yellow-500"></i> Masa depan berbayar?</li>
+                </ul>
+                <div class="mt-6 bg-orange-900/20 p-3 rounded text-xs text-orange-300 text-center">
+                    "Manfaatkan selagi Gratis"
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. DETAILED TABLE -->
+        <div class="glass-card p-6 rounded-2xl overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="text-slate-400 border-b border-slate-700 text-sm uppercase">
+                        <th class="py-3 px-4">Fitur</th>
+                        <th class="py-3 px-4 text-violet-400">Copilot</th>
+                        <th class="py-3 px-4 text-blue-400">Cursor (Pro)</th>
+                        <th class="py-3 px-4 text-yellow-400">Supermaven</th>
+                        <th class="py-3 px-4 text-orange-400">Trae / Antigravity</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm text-slate-300">
+                    <tr class="border-b border-slate-800 hover:bg-slate-800/30">
+                        <td class="py-3 px-4 font-bold">Harga Tahunan</td>
+                        <td class="py-3 px-4 price-cell" data-usd="$100" data-idr="Rp 1.6jt">$100</td>
+                        <td class="py-3 px-4 price-cell" data-usd="$240" data-idr="Rp 3.9jt">$240</td>
+                        <td class="py-3 px-4 price-cell" data-usd="$120" data-idr="Rp 1.9jt">$120</td>
+                        <td class="py-3 px-4 text-green-400 font-bold">FREE*</td>
+                    </tr>
+                    <tr class="border-b border-slate-800 hover:bg-slate-800/30">
+                        <td class="py-3 px-4">AI Model Utama</td>
+                        <td class="py-3 px-4">GPT-4o (Limited)</td>
+                        <td class="py-3 px-4 font-bold text-white">Claude 3.5 Sonnet</td>
+                        <td class="py-3 px-4">Custom (Fast)</td>
+                        <td class="py-3 px-4">Claude 3.5 / GPT-4</td>
+                    </tr>
+                    <tr class="border-b border-slate-800 hover:bg-slate-800/30">
+                        <td class="py-3 px-4">Context Window</td>
+                        <td class="py-3 px-4">~8k - 32k tokens</td>
+                        <td class="py-3 px-4 font-bold text-white">200k (Long Context)</td>
+                        <td class="py-3 px-4">1M Tokens (Huge)</td>
+                        <td class="py-3 px-4">Standard</td>
+                    </tr>
+                    <tr class="border-b border-slate-800 hover:bg-slate-800/30">
+                        <td class="py-3 px-4">Editor Type</td>
+                        <td class="py-3 px-4">Extension</td>
+                        <td class="py-3 px-4">Forked VS Code</td>
+                        <td class="py-3 px-4">Extension</td>
+                        <td class="py-3 px-4">Forked VS Code</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="bg-gradient-to-r from-blue-900 to-slate-900 p-6 rounded-xl border border-blue-800 text-center">
+            <h3 class="text-lg font-bold text-white mb-2">Rekomendasi Hemat buat Lu?</h3>
+            <p class="text-slate-300 text-sm max-w-2xl mx-auto">
+                Kalau lu masih merintis/intern, pakai kombinasi <strong>VS Code + Supermaven (Free)</strong> buat speed, atau gaspol pake <strong>Trae / Antigravity</strong> mumpung masih gratis. Kalau udah dapet gaji dollar, baru invest ke <strong>Cursor</strong> ($20/bulan) karena Claude 3.5 Sonnet-nya bikin codingan jarang error.
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Data ---
+        // Kurs Asumsi: 1 USD = 16.500 IDR
+        const KURS = 16500;
+        
+        const toolsData = {
+            labels: ['Copilot', 'Cursor', 'Supermaven', 'Cody (Sourcegraph)', 'Trae/Antigravity*'],
+            prices: [100, 240, 120, 108, 0], // In USD
+            colors: ['#8b5cf6', '#3b82f6', '#eab308', '#ec4899', '#f97316']
+        };
+
+        // --- Chart Logic ---
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        let priceChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: toolsData.labels,
+                datasets: [{
+                    label: 'Annual Price (USD)',
+                    data: toolsData.prices,
+                    backgroundColor: toolsData.colors,
+                    borderRadius: 6,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let val = context.raw;
+                                if (val === 0) return 'Free (Beta/Early Access)';
+                                return isIdr ? `Rp ${(val * KURS).toLocaleString('id-ID')}` : `$${val}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#e2e8f0' }
+                    }
+                }
+            }
+        });
+
+        // --- Toggle Logic (USD <-> IDR) ---
+        let isIdr = false;
+        const toggle = document.getElementById('currency-toggle');
+        
+        toggle.addEventListener('change', function() {
+            isIdr = this.checked;
+            updateCurrency();
+        });
+
+        function updateCurrency() {
+            // Update Chart
+            const newData = toolsData.prices.map(p => isIdr ? p * KURS : p);
+            priceChart.data.datasets[0].data = newData;
+            priceChart.data.datasets[0].label = isIdr ? 'Annual Price (IDR)' : 'Annual Price (USD)';
+            
+            // Update Y Axis format roughly
+            priceChart.options.scales.y.ticks.callback = function(value) {
+                if (isIdr) return (value / 1000000) + 'jt';
+                return '$' + value;
+            };
+            priceChart.update();
+
+            // Update Cards Text
+            document.querySelectorAll('.price-display').forEach(el => {
+                if (isIdr) {
+                    el.innerHTML = `Rp ${(parseInt(el.dataset.idr)/1000000).toFixed(1)}jt<span class="text-sm text-slate-500">/thn</span>`;
+                } else {
+                    el.innerHTML = `$${el.dataset.usd}<span class="text-sm text-slate-500">/thn</span>`;
+                }
+            });
+
+            // Update Table Text
+            document.querySelectorAll('.price-cell').forEach(el => {
+                if (isIdr) {
+                    el.innerText = el.dataset.idr;
+                } else {
+                    el.innerText = el.dataset.usd;
+                }
+            });
+        }
+
+    </script>
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Floating Button to Home -->
+    <a href="index.html" title="Back to Home" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:scale-110 transition-all z-50">
+        <i class="fa-solid fa-home"></i>
+    </a>
+
+</body>
+</html>

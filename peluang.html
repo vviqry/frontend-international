@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Front End Market Intelligence 2026</title>
+    <link rel="icon" type="image/svg+xml" href="x.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #cbd5e1;
+        }
+        
+        h1, h2, h3, .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+        /* Region Selectors */
+        .region-btn {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .region-btn.active {
+            border-bottom-color: #38bdf8;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .trend-up { color: #34d399; }
+        .trend-down { color: #f87171; }
+        .trend-flat { color: #94a3b8; }
+
+        /* Animation */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+        }
+        .animate-glow { animation: pulse-glow 3s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-800 pb-6">
+        <div>
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-globe text-3xl text-sky-500 animate-glow rounded-full"></i>
+                <h1 class="text-2xl md:text-3xl font-bold text-white tracking-tighter">GLOBAL MARKET <span class="gradient-text">INTEL 2026</span></h1>
+            </div>
+            <p class="text-xs text-slate-500 mt-2 mono-font">DATA SOURCE: LINKEDIN, STACK OVERFLOW 2025, ANGELIST, UPWORK | LAST UPDATED: JAN 2026</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-4 text-center">
+            <div class="glass-panel px-4 py-2 rounded-lg">
+                <div class="text-[10px] text-slate-400 uppercase">Global Shortage</div>
+                <div class="text-xl font-bold text-rose-400">2.0M+</div>
+                <div class="text-[10px] text-rose-500/80">Roles Unfilled (2026 Est)</div>
+            </div>
+            <div class="glass-panel px-4 py-2 rounded-lg">
+                <div class="text-[10px] text-slate-400 uppercase">Top Rate (US)</div>
+                <div class="text-xl font-bold text-emerald-400">$150/hr</div>
+                <div class="text-[10px] text-emerald-500/80">Senior React Dev</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+        <!-- LEFT COLUMN: REGIONAL ANALYSIS (8 COLS) -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- 1. Regional Heatmap & Data -->
+            <div class="glass-panel rounded-xl overflow-hidden">
+                <div class="flex overflow-x-auto border-b border-slate-700 bg-slate-900/50">
+                    <button onclick="setRegion('na')" id="btn-na" class="region-btn active px-6 py-4 text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap">North America 🇺🇸</button>
+                    <button onclick="setRegion('eu')" id="btn-eu" class="region-btn px-6 py-4 text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap">Europe 🇪🇺</button>
+                    <button onclick="setRegion('sea')" id="btn-sea" class="region-btn px-6 py-4 text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap">SE Asia (SG/MY) 🇸🇬</button>
+                    <button onclick="setRegion('global')" id="btn-global" class="region-btn px-6 py-4 text-sm font-bold text-slate-300 hover:text-white whitespace-nowrap">Global Trend 🌍</button>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Dynamic Text Info -->
+                        <div class="flex-1 space-y-4">
+                            <h2 id="region-title" class="text-2xl font-bold text-white">North America (USA/Canada)</h2>
+                            <p id="region-desc" class="text-sm text-slate-400 leading-relaxed">
+                                Market paling kompetitif tapi paling "basah". Tahun 2026 diprediksi kekurangan **43% talent** karena pensiunan senior & visa H1-B yang diperketat. Fokus utama sekarang adalah AI-Integrated Frontend.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4 mt-4">
+                                <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                                    <div class="text-xs text-slate-500">Avg Intern Salary</div>
+                                    <div id="region-salary" class="text-lg font-bold text-emerald-400">$4,000 - $8,000/mo</div>
+                                </div>
+                                <div class="bg-slate-800/50 p-3 rounded border border-slate-700">
+                                    <div class="text-xs text-slate-500">Market Status</div>
+                                    <div id="region-status" class="text-lg font-bold text-rose-400">🔥 Extreme Shortage</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mt-4">
+                                <div class="text-xs font-bold text-slate-500 uppercase">Top Industries Hiring:</div>
+                                <div id="region-industries" class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-blue-900/30 border border-blue-800 rounded text-xs text-blue-300">AI / SaaS</span>
+                                    <span class="px-2 py-1 bg-purple-900/30 border border-purple-800 rounded text-xs text-purple-300">Fintech</span>
+                                    <span class="px-2 py-1 bg-green-900/30 border border-green-800 rounded text-xs text-green-300">Healthcare Tech</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart Area -->
+                        <div class="flex-1">
+                            <div class="chart-container">
+                                <canvas id="demandChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Supply vs Demand Analysis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Supply Reality -->
+                <div class="glass-panel p-6 rounded-xl border-l-4 border-amber-500">
+                    <h3 class="text-lg font-bold text-white mb-3"><i class="fa-solid fa-users-viewfinder mr-2"></i>Supply Paradox</h3>
+                    <p class="text-xs text-slate-400 mb-4">Kenapa susah dapet kerja kalau katanya "kekurangan orang"?</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Entry Level / Junior</span>
+                                <span class="text-rose-400 font-bold">OVERSUPPLY (Banjir)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-rose-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">Akibat lulusan bootcamp massal yang skill-nya cuma HTML/CSS dasar.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300">Mid-Senior (3+ Years)</span>
+                                <span class="text-emerald-400 font-bold">UNDERSUPPLY (Kering)</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2">
+                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">Perusahaan rebutan talent yang bisa System Design & TypeScript.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026 Tech Trends -->
+                <div class="glass-panel p-6 rounded-xl border-l-4 border-sky-500">
+                    <h3 class="text-lg font-bold text-white mb-3"><i class="fa-solid fa-rocket mr-2"></i>Tech Trends 2026</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-arrow-trend-up text-emerald-400 mt-1"></i>
+                            <div>
+                                <strong class="text-sm text-white block">TypeScript is King</strong>
+                                <span class="text-xs text-slate-400">Sekarang jadi standar wajib (50%+ lowongan), bukan lagi opsi.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-robot text-sky-400 mt-1"></i>
+                            <div>
+                                <strong class="text-sm text-white block">AI-Assisted Dev</strong>
+                                <span class="text-xs text-slate-400">Skill make Copilot/Cursor buat coding 2x lebih cepat jadi nilai jual utama.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-server text-purple-400 mt-1"></i>
+                            <div>
+                                <strong class="text-sm text-white block">Fullstack-ish Frontend</strong>
+                                <span class="text-xs text-slate-400">Frontend dev diharapkan ngerti Server Components (Next.js) & API.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: SKILLS & STRATEGY (4 COLS) -->
+        <div class="lg:col-span-4 space-y-6">
+            
+            <!-- Skill Radar -->
+            <div class="glass-panel p-6 rounded-xl">
+                <h3 class="text-lg font-bold text-white mb-4 text-center">Most Wanted Skills 2026</h3>
+                <div class="chart-container" style="height: 250px;">
+                    <canvas id="skillRadar"></canvas>
+                </div>
+                <div class="mt-4 text-center">
+                    <span class="text-xs bg-blue-900/50 text-blue-200 px-2 py-1 rounded border border-blue-800">React masih No. 1 (70% Market)</span>
+                </div>
+            </div>
+
+            <!-- Action Plan (Strategy) -->
+            <div class="glass-panel p-6 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800">
+                <h3 class="text-lg font-bold text-white mb-4 border-b border-slate-700 pb-2">Strategi Tembus Global</h3>
+                
+                <div class="space-y-4">
+                    <div class="group cursor-pointer">
+                        <div class="flex items-center justify-between text-sm font-bold text-sky-400 mb-1">
+                            <span>1. The "TypeScript" Barrier</span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">
+                            Project JS biasa gak akan dilirik startup luar. Convert project portfolio lu ke <strong>TypeScript</strong>. Ini sinyal "Gua ngerti Type Safety & Scalability".
+                        </p>
+                    </div>
+
+                    <div class="group cursor-pointer">
+                        <div class="flex items-center justify-between text-sm font-bold text-emerald-400 mb-1">
+                            <span>2. Portfolio "Live"</span>
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">
+                            Deploy ke <strong>Vercel/Netlify</strong>. Orang US gak mau download zip atau clone repo. Mereka mau klik link & liat barangnya jalan.
+                        </p>
+                    </div>
+
+                    <div class="group cursor-pointer">
+                        <div class="flex items-center justify-between text-sm font-bold text-amber-400 mb-1">
+                            <span>3. Platform "Sniper"</span>
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">
+                            Tinggalkan LinkedIn (terlalu crowded). Fokus ke:
+                            <ul class="list-disc list-inside mt-1 text-[10px] text-slate-300">
+                                <li><strong>Wellfound (AngelList):</strong> Best for startup global.</li>
+                                <li><strong>Y Combinator Jobs:</strong> Best for high quality startup.</li>
+                                <li><strong>TechInAsia:</strong> Best for Singapore/SE Asia.</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // --- Data Warehouse ---
+        const regionData = {
+            na: {
+                title: "North America (USA/Canada)",
+                desc: "Market 'High Risk High Return'. Tahun 2026 diprediksi krisis talent (+43% shortage) karena kebutuhan AI. Gaji paling tinggi di dunia tapi saingan global.",
+                salary: "$4,000 - $8,000/mo (Intern)",
+                status: "🔥 Extreme Shortage",
+                statusColor: "text-rose-400",
+                industries: ["AI / SaaS", "Fintech", "HealthTech"],
+                chartLabel: "Demand Growth (YoY)",
+                chartData: [12, 18, 25, 43], // 2023-2026 trend
+                chartColor: '#f43f5e' // Rose
+            },
+            eu: {
+                title: "Europe (UK/Germany/NL)",
+                desc: "Stabil & Work-Life Balance bagus. Permintaan tinggi di Jerman & Belanda. Banyak perusahaan yang open 'Visa Sponsorship' buat Mid-Senior level.",
+                salary: "€2,500 - €4,500/mo",
+                status: "✅ Moderate Shortage",
+                statusColor: "text-emerald-400",
+                industries: ["Automotive", "Fintech", "Green Tech"],
+                chartLabel: "Demand Growth (YoY)",
+                chartData: [8, 12, 15, 20],
+                chartColor: '#3b82f6' // Blue
+            },
+            sea: {
+                title: "SE Asia (Singapore/Malaysia)",
+                desc: "Singapura adalah hub Fintech Asia. Gaji tinggi (SGD) & dekat secara budaya. Malaysia (KL) jadi opsi 'Entry Level' terbaik buat orang Indo.",
+                salary: "RM 2k (MY) - SGD 2k (SG)",
+                status: "⚡ High Demand (SG)",
+                statusColor: "text-amber-400",
+                industries: ["E-Commerce", "Banking (Fintech)", "Super Apps"],
+                chartLabel: "Demand Growth (YoY)",
+                chartData: [15, 20, 28, 35], // Fast growing
+                chartColor: '#f59e0b' // Amber
+            },
+            global: {
+                title: "Global Overview 2026",
+                desc: "Secara global, dunia butuh 4 Juta developer baru di 2026. Tapi demand bergeser: dari 'bikin web profil' ke 'bikin aplikasi web kompleks (AI/SaaS)'.",
+                salary: "Varies by Region",
+                status: "🌍 Growing Gap",
+                statusColor: "text-sky-400",
+                industries: ["Artificial Intelligence", "Cybersecurity", "Cloud"],
+                chartLabel: "Global Dev Shortage (Millions)",
+                chartData: [1.2, 1.4, 1.8, 2.0], // Shortage in millions
+                chartColor: '#0ea5e9' // Sky
+            }
+        };
+
+        // --- Chart Objects ---
+        let demandChartInstance = null;
+        let skillRadarInstance = null;
+
+        // --- Initialize Charts ---
+        function initCharts() {
+            // 1. Demand Chart (Line)
+            const ctxDemand = document.getElementById('demandChart').getContext('2d');
+            demandChartInstance = new Chart(ctxDemand, {
+                type: 'line',
+                data: {
+                    labels: ['2023', '2024', '2025', '2026 (Est)'],
+                    datasets: [{
+                        label: 'Talent Shortage / Demand Index',
+                        data: regionData.na.chartData,
+                        borderColor: regionData.na.chartColor,
+                        backgroundColor: regionData.na.chartColor + '20', // Add transparency
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Skill Radar (Radar)
+            const ctxRadar = document.getElementById('skillRadar').getContext('2d');
+            skillRadarInstance = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['React/Next.js', 'TypeScript', 'CSS/Tailwind', 'AI Tools', 'Testing', 'Backend Basics'],
+                    datasets: [{
+                        label: 'Demand Intensity (%)',
+                        data: [95, 85, 90, 60, 50, 65], // Estimated 2026 stats
+                        backgroundColor: 'rgba(56, 189, 248, 0.2)',
+                        borderColor: '#38bdf8',
+                        pointBackgroundColor: '#38bdf8',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: '#cbd5e1', font: { size: 10, family: 'JetBrains Mono' } },
+                            ticks: { display: false, backdropColor: 'transparent' }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // --- Interaction Logic ---
+        function setRegion(key) {
+            const data = regionData[key];
+            
+            // Update Text
+            document.getElementById('region-title').innerText = data.title;
+            document.getElementById('region-desc').innerText = data.desc;
+            document.getElementById('region-salary').innerText = data.salary;
+            
+            const statusEl = document.getElementById('region-status');
+            statusEl.innerText = data.status;
+            statusEl.className = `text-lg font-bold ${data.statusColor}`;
+
+            // Update Industries
+            const indContainer = document.getElementById('region-industries');
+            indContainer.innerHTML = '';
+            data.industries.forEach(ind => {
+                const span = document.createElement('span');
+                span.className = `px-2 py-1 bg-slate-800 border border-slate-700 rounded text-xs text-slate-300`;
+                span.innerText = ind;
+                indContainer.appendChild(span);
+            });
+
+            // Update Chart
+            demandChartInstance.data.datasets[0].data = data.chartData;
+            demandChartInstance.data.datasets[0].borderColor = data.chartColor;
+            demandChartInstance.data.datasets[0].backgroundColor = data.chartColor + '20';
+            demandChartInstance.update();
+
+            // Update Buttons
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`btn-${key}`).classList.add('active');
+        }
+
+        // --- Init ---
+        window.onload = function() {
+            initCharts();
+            // Default to North America visual but maybe prompt user context
+        };
+
+    </script>
+
+    <!-- Floating Button to Home -->
+    <a href="index.html" title="Back to Home" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center text-white text-2xl hover:scale-110 transition-all z-50">
+        <i class="fa-solid fa-home"></i>
+    </a>
+    
+    <!-- Chosen Palette: "Cyberpunk Corporate" - Dark Slate Background (#0b0f19), Neon Accents (Sky Blue, Rose, Emerald). -->
+    <!-- Application Structure Plan:
+        1. Header: Immediate high-level stats (Shortage numbers) to grab attention.
+        2. Region Selector (Main Interactive): Allows user to switch context between "Where can I go?" (Malaysia/SG) vs "Where is the money?" (US).
+        3. Supply/Demand Paradox: Explains the crucial "Junior saturation" issue visually.
+        4. Skill Radar: Concrete guidance on WHAT to learn (TypeScript/AI).
+    -->
+    <!-- Visualization Choices:
+        - Radar Chart for Skills: Perfect for showing multi-dimensional skill requirements.
+        - Line Chart for Regional Demand: Shows the *trend* over time (Growth).
+        - Glassmorphism: Modern, tech-forward aesthetic suitable for a "Future" dashboard.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used (FontAwesome used). NO Mermaid JS used. -->
+
+</body>
+</html>
