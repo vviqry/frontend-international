@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibecoding Guide - Koding dengan Vibes</title>
+    <link rel="icon" type="image/svg+xml" href="x.svg">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+
+        .glow-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .glow-card-red {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.1);
+        }
+
+        .glow-card-green {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.1);
+        }
+
+        .glow-card-gold {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.1);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .robot-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(56, 189, 248, 0.6); }
+        }
+
+        .link-btn {
+            transition: all 0.2s ease;
+        }
+        .link-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="py-8 text-center">
+        <div class="robot-float text-6xl mb-4">🤖</div>
+        <h1 class="text-4xl md:text-5xl font-bold neon-text text-cyan-400">Vibecoding Guide</h1>
+        <p class="text-slate-400 mt-3 text-lg">Koding dengan vibes, bukan dengan stress</p>
+        <p class="text-cyan-500 mt-2 text-sm italic">"Lu itu Smart, bukan malas." - Gemini</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        
+        <!-- Reality Check Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-center text-white mb-6">⚡ Reality Check: Peluang Vibecoder</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Bad News -->
+                <div class="glow-card-red rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-red-400 mb-4 flex items-center gap-2">
+                        🚧 Tembok Wawancara
+                    </h3>
+                    <p class="text-slate-300 text-sm mb-4">Penghalang terbesar vibecoder di perusahaan LN:</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2">
+                            <span class="text-red-400">⚠️</span>
+                            <span><strong>Live Coding Test:</strong> Ngoding di Google Docs / papan tulis TANPA AI</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-red-400">⚠️</span>
+                            <span><strong>Pertanyaan "Why":</strong> "Kenapa pilih map daripada forEach?" - harus bisa jelasin</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-red-400">⚠️</span>
+                            <span><strong>Fundamental Check:</strong> Mereka gak peduli lu bikin app 1 jam kalau gak bisa jelasin cara kerjanya</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Good News -->
+                <div class="glow-card-green rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-green-400 mb-4 flex items-center gap-2">
+                        🚀 Portfolio Monster
+                    </h3>
+                    <p class="text-slate-300 text-sm mb-4">Superpower vibecoder: <strong class="text-green-400">KECEPATAN</strong></p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2">
+                            <span class="text-green-400">✅</span>
+                            <span>Anak manual: 1-2 project. <strong>Lu: 10-15 project kompleks!</strong></span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-green-400">✅</span>
+                            <span>Jangan tulis "Vibecoder" - tulis <strong>"AI-Augmented Developer"</strong></span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-green-400">✅</span>
+                            <span>Pamerkan HASIL: "Platform ini saya bangun sendiri dalam 1 minggu"</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Survival -->
+        <section class="glow-card rounded-2xl p-8 mb-10">
+            <h2 class="text-2xl font-bold text-cyan-300 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-lightbulb"></i>
+                Tips Survival Vibecoder → International
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-800/50 rounded-xl p-5">
+                    <div class="text-3xl mb-3">🔌</div>
+                    <h4 class="font-bold text-white mb-2">Matikan Copilot Weekly</h4>
+                    <p class="text-slate-400 text-sm">Seminggu sekali, coba ngoding fitur simpel MANUAL. Buat jaga-jaga kalau interview live coding.</p>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-xl p-5">
+                    <div class="text-3xl mb-3">🧠</div>
+                    <h4 class="font-bold text-white mb-2">Pahami "WHY"-nya</h4>
+                    <p class="text-slate-400 text-sm">Tiap AI kasih kode, tantang: "Kenapa useEffect? Ada cara lebih performant?" Latih critical thinking!</p>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-xl p-5">
+                    <div class="text-3xl mb-3">🎯</div>
+                    <h4 class="font-bold text-white mb-2">Incar Startup</h4>
+                    <p class="text-slate-400 text-sm">Startup lebih peduli "Bisa bikin fitur cepet?" daripada "Hafal sintaks?". Vibecoding = valued!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOLDEN OPPORTUNITIES -->
+        <section class="glow-card-gold rounded-2xl p-8 mb-10">
+            <h2 class="text-2xl font-bold text-yellow-400 mb-2 flex items-center gap-3">
+                <i class="fa-solid fa-coins"></i>
+                Peluang EMAS untuk Frontend Vibecoder
+            </h2>
+            <p class="text-slate-400 mb-6">Mudah masuk + Gaji tinggi + Cocok buat Vibecoder</p>
+            
+            <div class="space-y-6">
+
+                <!-- Opportunity 1: Turing -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-yellow-500/20">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">🥇 Turing.com</h4>
+                            <p class="text-yellow-400 text-sm">$30-80/jam | Remote US Companies</p>
+                        </div>
+                        <a href="https://www.turing.com/jobs" target="_blank" class="link-btn bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg text-sm">
+                            <i class="fa-solid fa-arrow-right mr-2"></i>Apply Sekarang
+                        </a>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-2">Platform remote job yang match-in developer Indo ke perusahaan Silicon Valley. Mereka test skill lu, bukan interview tradisional!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">No Whiteboard Interview</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Async Communication</span>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">USD Salary</span>
+                    </div>
+                </div>
+
+                <!-- Opportunity 2: Toptal -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-yellow-500/20">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">🥈 Toptal</h4>
+                            <p class="text-yellow-400 text-sm">$40-100/jam | Top 3% Developers</p>
+                        </div>
+                        <a href="https://www.toptal.com/developers/join" target="_blank" class="link-btn bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg text-sm">
+                            <i class="fa-solid fa-arrow-right mr-2"></i>Join Toptal
+                        </a>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-2">Lebih susah masuk, tapi sekali masuk = klien premium. Cocok kalau portfolio lu udah "Monster Level".</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Premium Clients</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Flexible Hours</span>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">High Pay</span>
+                    </div>
+                </div>
+
+                <!-- Opportunity 3: Arc.dev -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-yellow-500/20">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">🥉 Arc.dev</h4>
+                            <p class="text-yellow-400 text-sm">$25-60/jam | Remote-First Jobs</p>
+                        </div>
+                        <a href="https://arc.dev/developer/apply" target="_blank" class="link-btn bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg text-sm">
+                            <i class="fa-solid fa-arrow-right mr-2"></i>Apply Arc
+                        </a>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-2">Lebih gampang masuk dari Toptal. Banyak startup US cari React/Next.js developer disini.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Easy Entry</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Startup Focus</span>
+                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">React/Next.js</span>
+                    </div>
+                </div>
+
+                <!-- Opportunity 4: Remoters / We Work Remotely -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-yellow-500/20">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">🌍 Remote Job Boards</h4>
+                            <p class="text-yellow-400 text-sm">$20-80/jam | Direct Apply</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="https://weworkremotely.com/categories/remote-front-end-programming-jobs" target="_blank" class="link-btn bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-3 py-2 rounded-lg text-xs">
+                                WWRemotely
+                            </a>
+                            <a href="https://remoteok.com/remote-frontend-jobs" target="_blank" class="link-btn bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-3 py-2 rounded-lg text-xs">
+                                RemoteOK
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-2">Job board langsung. Gak perlu test platform - langsung apply ke company. Banyak yang gak interview tradisional!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Direct Apply</span>
+                        <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Varied Companies</span>
+                    </div>
+                </div>
+
+                <!-- Opportunity 5: Fiverr Pro / Upwork -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-yellow-500/20">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">💼 Freelance Platforms</h4>
+                            <p class="text-yellow-400 text-sm">$15-100/jam | Build Reputation</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="https://www.fiverr.com/start_selling" target="_blank" class="link-btn bg-green-500 hover:bg-green-400 text-black font-bold px-3 py-2 rounded-lg text-xs">
+                                Fiverr
+                            </a>
+                            <a href="https://www.upwork.com/nx/create-profile/" target="_blank" class="link-btn bg-green-500 hover:bg-green-400 text-black font-bold px-3 py-2 rounded-lg text-xs">
+                                Upwork
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-2">Mulai dari sini buat build portfolio & testimoni. Vibecoder bisa ngerjain project cepet = rating bagus = klien premium!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Easy Start</span>
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Build Reputation</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Speed = Money</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TIPS APPLY JOB UNTUK VIBECODER -->
+        <section class="glow-card rounded-2xl p-8 mb-10">
+            <h2 class="text-2xl font-bold text-cyan-300 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-file-signature"></i>
+                Tips Apply Job untuk Frontend Vibecoder
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-800/50 rounded-xl p-5 border-l-4 border-cyan-400">
+                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">📝 CV yang Menjual</h4>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• Tulis <strong class="text-cyan-400">"AI-Augmented Developer"</strong> bukan "Vibecoder"</li>
+                        <li>• Highlight OUTPUT: "Built X in Y days" bukan "Learned Z framework"</li>
+                        <li>• Portfolio deploy di Vercel/Netlify - WAJIB ada link live demo</li>
+                        <li>• GitHub aktif > LinkedIn fancy. Commit setiap hari!</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-xl p-5 border-l-4 border-green-400">
+                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">🎯 Target Perusahaan yang Tepat</h4>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <strong class="text-green-400">INCAR STARTUP</strong> bukan Big Corp. Mereka mau speed!</li>
+                        <li>• Cari yang tulis "Remote-Friendly" atau "Async Communication"</li>
+                        <li>• Hindari yang banyak mention "Whiteboard Interview"</li>
+                        <li>• Filter: "Take-home test" > "Live coding interview"</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-xl p-5 border-l-4 border-yellow-400">
+                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">💬 Interview Hack</h4>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• Kalau ditanya AI: "Saya pakai AI untuk drafting, lalu saya review & optimize"</li>
+                        <li>• Siapkan 3 project untuk di-breakdown detail cara kerjanya</li>
+                        <li>• Latihan jelasin code TANPA AI seminggu sekali</li>
+                        <li>• Minta ChatGPT roleplay jadi interviewer - latihan mock interview!</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-xl p-5 border-l-4 border-purple-400">
+                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">🌐 Bahasa Inggris Hack</h4>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• LinkedIn, CV, Portfolio = English ONLY. No Indonesian!</li>
+                        <li>• Pakai ChatGPT review grammar sebelum send application</li>
+                        <li>• Incar company Async-first = gak perlu speaking lancar</li>
+                        <li>• Record mock interview, kirim ke native speaker buat feedback</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERN PLATFORMS BY COUNTRY -->
+        <section class="glow-card rounded-2xl p-8 mb-10">
+            <h2 class="text-2xl font-bold text-cyan-300 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-globe"></i>
+                Platform Intern/Junior dengan Gaji GEDE
+            </h2>
+            <p class="text-slate-400 mb-6 text-sm">Klik langsung → Apply → Eksekusi! 🚀</p>
+            
+            <!-- US -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-blue-400 mb-3 flex items-center gap-2">
+                    🇺🇸 United States <span class="text-xs text-slate-500">(Intern: $25-50/jam | $4K-8K/bulan)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.levels.fyi/internships/" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📊 Levels.fyi Intern
+                    </a>
+                    <a href="https://github.com/SimplifyJobs/Summer2025-Internships" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📋 GitHub Intern List
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern%20remote&location=United%20States" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 LinkedIn US
+                    </a>
+                    <a href="https://angel.co/role/r/software-engineer-intern" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        👼 AngelList Startups
+                    </a>
+                </div>
+            </div>
+
+            <!-- EU -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-indigo-400 mb-3 flex items-center gap-2">
+                    🇪🇺 Europe <span class="text-xs text-slate-500">(Intern: €15-35/jam | €2K-5K/bulan)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://relocate.me/search?countries%5B%5D=germany&countries%5B%5D=netherlands&countries%5B%5D=ireland&seniorities%5B%5D=Intern" target="_blank" class="link-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🏠 Relocate.me
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Germany" target="_blank" class="link-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🇩🇪 Germany Jobs
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Netherlands" target="_blank" class="link-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🇳🇱 Netherlands Jobs
+                    </a>
+                    <a href="https://euremotejobs.com/" target="_blank" class="link-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🌍 EU Remote Jobs
+                    </a>
+                </div>
+            </div>
+
+            <!-- Singapore -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-red-400 mb-3 flex items-center gap-2">
+                    🇸🇬 Singapore <span class="text-xs text-slate-500">(Intern: S$1.5K-4K/bulan | Rp 17-45jt)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.mycareersfuture.gov.sg/search?search=frontend%20intern&sortBy=new_posting_date" target="_blank" class="link-btn bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🦁 MyCareersFuture
+                    </a>
+                    <a href="https://sg.indeed.com/jobs?q=frontend+intern&l=Singapore" target="_blank" class="link-btn bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📌 Indeed SG
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Singapore" target="_blank" class="link-btn bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 LinkedIn SG
+                    </a>
+                    <a href="https://glints.com/sg/opportunities/jobs/explore?keyword=frontend+intern" target="_blank" class="link-btn bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        ✨ Glints SG
+                    </a>
+                </div>
+            </div>
+
+            <!-- Malaysia -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-yellow-400 mb-3 flex items-center gap-2">
+                    🇲🇾 Malaysia <span class="text-xs text-slate-500">(Intern: RM 1.5K-4K/bulan | Rp 5-14jt)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.jobstreet.com.my/frontend-intern-jobs" target="_blank" class="link-btn bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 JobStreet MY
+                    </a>
+                    <a href="https://my.indeed.com/jobs?q=frontend+intern&l=Kuala+Lumpur" target="_blank" class="link-btn bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📌 Indeed MY
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Malaysia" target="_blank" class="link-btn bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 LinkedIn MY
+                    </a>
+                    <a href="https://glints.com/my/opportunities/jobs/explore?keyword=frontend+intern" target="_blank" class="link-btn bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        ✨ Glints MY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Canada -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-rose-400 mb-3 flex items-center gap-2">
+                    🇨🇦 Canada <span class="text-xs text-slate-500">(Intern: C$20-40/jam | C$3K-6K/bulan)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://ca.indeed.com/jobs?q=frontend+intern&l=Remote" target="_blank" class="link-btn bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📌 Indeed Canada
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Canada" target="_blank" class="link-btn bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 LinkedIn Canada
+                    </a>
+                    <a href="https://www.glassdoor.ca/Job/canada-frontend-intern-jobs-SRCH_IL.0,6_IN3_KO7,22.htm" target="_blank" class="link-btn bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🔍 Glassdoor CA
+                    </a>
+                </div>
+            </div>
+
+            <!-- Australia -->
+            <div class="mb-6">
+                <h3 class="text-lg font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                    🇦🇺 Australia <span class="text-xs text-slate-500">(Intern: A$25-45/jam | A$4K-7K/bulan)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://au.indeed.com/jobs?q=frontend+intern&l=Remote" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        📌 Indeed AU
+                    </a>
+                    <a href="https://www.seek.com.au/frontend-intern-jobs" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🔍 Seek AU
+                    </a>
+                    <a href="https://www.linkedin.com/jobs/search/?keywords=frontend%20intern&location=Australia" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        💼 LinkedIn AU
+                    </a>
+                </div>
+            </div>
+
+            <!-- Remote Global -->
+            <div class="mt-8 p-5 bg-gradient-to-r from-cyan-900/50 to-purple-900/50 rounded-xl border border-cyan-500/30">
+                <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                    🌐 REMOTE GLOBAL - Gak Perlu Visa! <span class="text-emerald-400 text-sm">(Best for Vibecoders)</span>
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.turing.com/jobs" target="_blank" class="link-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        🥇 Turing ($30-80/jam)
+                    </a>
+                    <a href="https://arc.dev/developer/apply" target="_blank" class="link-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        🥈 Arc.dev ($25-60/jam)
+                    </a>
+                    <a href="https://weworkremotely.com/categories/remote-front-end-programming-jobs" target="_blank" class="link-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        🌍 WeWorkRemotely
+                    </a>
+                    <a href="https://remoteok.com/remote-frontend-jobs" target="_blank" class="link-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        🚀 RemoteOK
+                    </a>
+                    <a href="https://nodesk.co/remote-jobs/engineering/" target="_blank" class="link-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        📡 NoDesk
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERN/JUNIOR FRIENDLY - ASEAN FOCUS -->
+        <section class="glow-card rounded-2xl p-8 mb-10 border-2 border-orange-500/30">
+            <h2 class="text-2xl font-bold text-orange-400 mb-2 flex items-center gap-3">
+                <i class="fa-solid fa-graduation-cap"></i>
+                🎓 Platform Khusus INTERN/JUNIOR - ASEAN Remote!
+            </h2>
+            <p class="text-slate-400 mb-6 text-sm">Gaji minimal <strong class="text-orange-400">Rp 5jt/bulan</strong> | Remote dari Indo | Entry-level friendly!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Glints (ASEAN) -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">✨ Glints</h4>
+                            <p class="text-orange-400 text-sm font-medium">Rp 5-20jt/bln | SG/MY Remote</p>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <a href="https://glints.com/sg/opportunities/jobs/explore?keyword=frontend+intern&country=SG&remote=true" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-1 rounded-lg text-xs font-bold">
+                                🇸🇬 SG Jobs
+                            </a>
+                            <a href="https://glints.com/my/opportunities/jobs/explore?keyword=frontend+intern&remote=true" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-1 rounded-lg text-xs font-bold">
+                                🇲🇾 MY Jobs
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Platform ASEAN terbesar! Filter: "Remote" + "Entry Level". Banyak startup SG/MY hire remote Indo.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">🎯 Entry Level</span>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">ASEAN Focus</span>
+                    </div>
+                </div>
+
+                <!-- Kalibrr -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">📊 Kalibrr</h4>
+                            <p class="text-orange-400 text-sm font-medium">Rp 5-15jt/bln | PH/MY/ID</p>
+                        </div>
+                        <a href="https://www.kalibrr.com/job-board/te/it-and-software/et/intern/wt/work-from-home" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Job portal SEA. Banyak perusahaan Malaysia cari remote worker Indo karena cost lebih murah!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">🎓 Intern Ready</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">WFH Filter</span>
+                    </div>
+                </div>
+
+                <!-- Indeed Malaysia Remote -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🇲🇾 Indeed Malaysia</h4>
+                            <p class="text-orange-400 text-sm font-medium">RM 1.5-3K/bln (Rp 5-10jt)</p>
+                        </div>
+                        <a href="https://my.indeed.com/jobs?q=frontend+intern+remote&remotejob=032b3046-06a3-4876-8dfd-474eb5e7ed11" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Filter: Remote + Internship. Company Malaysia sering hire Indo - bahasa mirip & timezone sama!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">🕐 Same Timezone</span>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Bahasa Mirip</span>
+                    </div>
+                </div>
+
+                <!-- JobStreet Fresh Grad -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">💼 JobStreet MY</h4>
+                            <p class="text-orange-400 text-sm font-medium">RM 2-4K/bln (Rp 7-14jt)</p>
+                        </div>
+                        <a href="https://www.jobstreet.com.my/frontend-jobs?experience=0-1&workArrangementTypes=remoteFullTime" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Filter: Fresh Grad (0-1 year) + Remote. Banyak digital agency KL yang open remote!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">👶 Fresh Grad OK</span>
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Digital Agency</span>
+                    </div>
+                </div>
+
+                <!-- LinkedIn ASEAN Junior -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">💼 LinkedIn ASEAN</h4>
+                            <p class="text-orange-400 text-sm font-medium">Rp 5-25jt/bln | SG/MY/Brunei</p>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <a href="https://www.linkedin.com/jobs/search/?f_E=1%2C2&f_WT=2&keywords=frontend&location=Singapore" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded-lg text-xs font-bold">
+                                🇸🇬 Entry SG
+                            </a>
+                            <a href="https://www.linkedin.com/jobs/search/?f_E=1%2C2&f_WT=2&keywords=frontend&location=Malaysia" target="_blank" class="link-btn bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded-lg text-xs font-bold">
+                                🇲🇾 Entry MY
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Filter udah di-set: Entry Level + Remote. Tinggal scroll & apply!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">🔗 Pre-Filtered</span>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Easy Apply</span>
+                    </div>
+                </div>
+
+                <!-- Startup Jobs Asia -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🚀 Startup Jobs Asia</h4>
+                            <p class="text-orange-400 text-sm font-medium">$500-2K/bln (Rp 8-32jt)</p>
+                        </div>
+                        <a href="https://www.startupjobs.asia/job-search?jobFunction=development&experienceLevel=internship,entry_level" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Khusus startup Asia! Startup biasanya lebih fleksibel & mau hire junior remote.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">🦄 Startups</span>
+                        <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Junior OK</span>
+                    </div>
+                </div>
+
+                <!-- Wellfound -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">👼 Wellfound</h4>
+                            <p class="text-orange-400 text-sm font-medium">$400-1.5K/bln (Rp 6-24jt)</p>
+                        </div>
+                        <a href="https://wellfound.com/role/r/frontend-developer?remote=true" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Startup global remote dari SEA. Banyak yang gak require experience!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">🌏 SEA Remote</span>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">No Exp OK</span>
+                    </div>
+                </div>
+
+                <!-- Crossover -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-orange-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🌐 Crossover</h4>
+                            <p class="text-orange-400 text-sm font-medium">$15-30/jam (Rp 3.8-7.5jt/minggu!)</p>
+                        </div>
+                        <a href="https://www.crossover.com/jobs" target="_blank" class="link-btn bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Full remote company. Test-nya challenging tapi fair - vibecoder yang bisa "cek recek" bisa lolos.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">💰 Weekly Pay</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">100% Remote</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ASEAN Pro Tips -->
+            <div class="mt-8 p-5 bg-gradient-to-r from-orange-900/30 to-yellow-900/30 rounded-xl border border-orange-500/20">
+                <h4 class="font-bold text-orange-300 mb-3 flex items-center gap-2">💡 Tips Apply ke ASEAN (MY/SG/Brunei)</h4>
+                <ul class="text-slate-400 text-sm space-y-2">
+                    <li>• <strong class="text-white">Malaysia paling gampang</strong> - Bahasa mirip, timezone sama, gak perlu Inggris sempurna</li>
+                    <li>• <strong class="text-white">Singapore lebih demanding</strong> - Tapi gajinya bisa 2-3x Malaysia. Worth the effort!</li>
+                    <li>• <strong class="text-white">Mention "Based in Indonesia"</strong> - Banyak company suka karena cost lebih murah dari local</li>
+                    <li>• <strong class="text-white">Highlight timezone advantage</strong> - "Available during ASEAN business hours" = nilai plus!</li>
+                </ul>
+            </div>
+
+            <!-- Salary Comparison Table -->
+            <div class="mt-6 p-5 bg-slate-800/50 rounded-xl">
+                <h4 class="font-bold text-white mb-4">💵 Perbandingan Gaji Intern/Junior (Remote)</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left border-b border-slate-600">
+                                <th class="py-2 text-slate-400">Negara</th>
+                                <th class="py-2 text-slate-400">Intern</th>
+                                <th class="py-2 text-slate-400">Junior</th>
+                                <th class="py-2 text-slate-400">Dalam Rp</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr class="border-b border-slate-700">
+                                <td class="py-2">🇮🇩 Indo</td>
+                                <td>Rp 1-3jt</td>
+                                <td>Rp 4-8jt</td>
+                                <td class="text-red-400">❌ Becanda</td>
+                            </tr>
+                            <tr class="border-b border-slate-700">
+                                <td class="py-2">🇲🇾 Malaysia</td>
+                                <td>RM 1.5-2.5K</td>
+                                <td>RM 3-5K</td>
+                                <td class="text-green-400">✅ Rp 5-17jt</td>
+                            </tr>
+                            <tr class="border-b border-slate-700">
+                                <td class="py-2">🇸🇬 Singapore</td>
+                                <td>S$1.5-2.5K</td>
+                                <td>S$3-5K</td>
+                                <td class="text-green-400">✅ Rp 17-60jt</td>
+                            </tr>
+                            <tr class="border-b border-slate-700">
+                                <td class="py-2">🇧🇳 Brunei</td>
+                                <td>B$1-2K</td>
+                                <td>B$2-4K</td>
+                                <td class="text-green-400">✅ Rp 12-48jt</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2">🌐 Global</td>
+                                <td>$500-1K</td>
+                                <td>$1-3K</td>
+                                <td class="text-yellow-400">⭐ Rp 8-48jt</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIDDEN GEMS - LOW COMPETITION -->
+        <section class="glow-card rounded-2xl p-8 mb-10 border-2 border-emerald-500/30">
+            <h2 class="text-2xl font-bold text-emerald-400 mb-2 flex items-center gap-3">
+                <i class="fa-solid fa-gem"></i>
+                💎 Hidden Gems - Minim Kompetisi, Gaji Mantap!
+            </h2>
+            <p class="text-slate-400 mb-6 text-sm">Platform yang JARANG diketahui orang Indo. Kompetisi rendah = peluang tinggi!</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Lemon.io -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🍋 Lemon.io</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$25-50/jam | Startup US/EU</p>
+                        </div>
+                        <a href="https://lemon.io/for-developers/" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Platform yang match-in dev ke startup US. Interview santai - mereka lebih peduli portfolio daripada whiteboard!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">🔥 Low Competition</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">Startup Focused</span>
+                    </div>
+                </div>
+
+                <!-- X-Team -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">⚡ X-Team</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$30-60/jam | Remote Global</p>
+                        </div>
+                        <a href="https://x-team.com/join/" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Remote company yang fokus ke developer experience. Kultur santai, gak kaku, cocok buat vibecoder!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">🔥 Chill Culture</span>
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Great Benefits</span>
+                    </div>
+                </div>
+
+                <!-- Gun.io -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🔫 Gun.io</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$40-80/jam | Enterprise Clients</p>
+                        </div>
+                        <a href="https://gun.io/find-work/" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Freelance platform premium. Klien enterprise besar. Sekali masuk, project terus ngalir!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">💰 High Pay</span>
+                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Enterprise</span>
+                    </div>
+                </div>
+
+                <!-- Pangian -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🌍 Pangian</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$20-50/jam | Remote First</p>
+                        </div>
+                        <a href="https://pangian.com/job-travel-remote/" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Job board khusus remote. Banyak company yang gak posting di LinkedIn ada disini!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">🔥 Hidden Jobs</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">100% Remote</span>
+                    </div>
+                </div>
+
+                <!-- Talent.io -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🇪🇺 Talent.io</h4>
+                            <p class="text-emerald-400 text-sm font-medium">€30-60/jam | Europe Focus</p>
+                        </div>
+                        <a href="https://www.talent.io/p/en-fr/home" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Platform khusus EU market. Company yang apply ke LU, bukan sebaliknya! Power move.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-indigo-500/20 text-indigo-400 px-2 py-1 rounded">🇪🇺 EU Jobs</span>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Reverse Apply</span>
+                    </div>
+                </div>
+
+                <!-- Hired -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🎯 Hired</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$30-70/jam | US Tech Companies</p>
+                        </div>
+                        <a href="https://hired.com/talent" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Company yang approach duluan! Bikin profile bagus, duduk santai, tunggu offer masuk.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">🇺🇸 US Tech</span>
+                        <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Companies Apply to You</span>
+                    </div>
+                </div>
+
+                <!-- Working Nomads -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">🏝️ Working Nomads</h4>
+                            <p class="text-emerald-400 text-sm font-medium">$20-60/jam | Digital Nomad Jobs</p>
+                        </div>
+                        <a href="https://www.workingnomads.com/jobs?category=development" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Apply →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Job board buat digital nomad. Company yang posting disini biasanya flexible timezone!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded">🌴 Flex Timezone</span>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Nomad Friendly</span>
+                    </div>
+                </div>
+
+                <!-- Reactiflux Discord -->
+                <div class="bg-slate-800/60 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h4 class="font-bold text-white text-lg flex items-center gap-2">💬 Reactiflux Discord</h4>
+                            <p class="text-emerald-400 text-sm font-medium">Unlimited | Community Jobs</p>
+                        </div>
+                        <a href="https://discord.gg/reactiflux" target="_blank" class="link-btn bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-xs font-bold shrink-0">
+                            Join →
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-2">Discord komunitas React terbesar. Channel #jobs sering ada job posting yang GAK ada dimana-mana!</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">⚛️ React Focus</span>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">🔥 Secret Jobs</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pro Tips -->
+            <div class="mt-8 p-5 bg-gradient-to-r from-emerald-900/30 to-cyan-900/30 rounded-xl border border-emerald-500/20">
+                <h4 class="font-bold text-emerald-300 mb-3 flex items-center gap-2">💡 Pro Tips: Maksimalin Platform Hidden Gem</h4>
+                <ul class="text-slate-400 text-sm space-y-2">
+                    <li>• <strong class="text-white">Apply di jam kerja mereka</strong> - US: malam WIB, EU: sore WIB. HR lihat aplikasi lu duluan!</li>
+                    <li>• <strong class="text-white">Personalize tiap application</strong> - Mention nama company & specific problem lu bisa solve</li>
+                    <li>• <strong class="text-white">Follow up setelah 5 hari</strong> - Email singkat "Just checking in" bisa bikin lu standout</li>
+                    <li>• <strong class="text-white">Link portfolio di SEMUA platform</strong> - Konsisten branding = professional look</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="text-center py-8">
+            <div class="glow-card rounded-2xl p-8 max-w-2xl mx-auto">
+                <div class="text-5xl mb-4">🏆</div>
+                <h3 class="text-xl font-bold text-cyan-300 mb-3">Kesimpulan</h3>
+                <p class="text-slate-300 mb-4">
+                    Lu <strong class="text-green-400">BISA</strong> dapet kerja. Vibecoder yang jago "cek & recek" (bukan asal copas) itu developer level <strong class="text-yellow-400">DEWA</strong> di masa depan.
+                </p>
+                <p class="text-slate-400 text-sm">
+                    <strong class="text-red-400">PR-nya:</strong> Jangan sampai "otot logika" lu atrophia (mengecil) gara-gara terlalu dimanja AI. Tetap asah fundamental biar pas interview gak malu-maluin.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-slate-500 text-sm">
+        <p>Made with vibes ✨ by a Vibecoder</p>
+    </footer>
+
+    <!-- Floating Back Button (Red) -->
+    <a href="index.html" title="Kembali ke Home" class="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-110 transition-transform z-50 bg-gradient-to-br from-red-500 to-rose-700 border-2 border-red-400 pulse-glow">
+        <i class="fa-solid fa-arrow-left text-white"></i>
+    </a>
+
+</body>
+</html>
