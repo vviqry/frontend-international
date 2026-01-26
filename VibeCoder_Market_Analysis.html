@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Analisis Pasar: Potensi VibeCoder di Dunia Frontend</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font Awesome for Icons (No SVG Graphics) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAF9; /* Warm Neutral - Stone 50 */
+            color: #1C1917; /* Stone 900 */
+        }
+
+        /* Chart Container Styling Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Constraint handled by grid/parent */
+            height: 300px; /* Base height */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+
+        .active-tab {
+            border-bottom: 2px solid #ea580c; /* Orange 600 */
+            color: #ea580c;
+            font-weight: 600;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+    </style>
+
+    <!-- Placeholder Comments -->
+    <!-- Chosen Palette: Warm Neutrals (Stone) with Burnt Orange and Slate Blue Accents. Designed for professional clarity and reading comfort. -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero Section: Executive Summary & Hook.
+         2. Market Trends (Dashboard): Quantitative data on AI/VibeCoder adoption.
+         3. Efficiency Analysis (Interactive Comparison): Comparing Traditional FE workflow vs VibeCoder workflow.
+         4. Skill Metamorphosis (Interactive List): How FE job requirements are shifting.
+         5. Verdict & Recommendation: Final actionable insights.
+         
+         Structure chosen to guide the user from the "What" (Trends) to the "How" (Workflow) and finally "What Now" (Skills/Verdict).
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Adoption Trends -> Line Chart -> Shows the rapid acceleration of AI tool usage.
+         2. Task Efficiency -> Radar Chart -> Compares strengths of Human vs VibeCoder in different FE areas (UI vs Logic).
+         3. Skill Demand -> Doughnut Chart -> Visualizes the shift in demand types.
+         4. Interactive Workflow -> Text/Icon toggle -> Explains the qualitative shift in daily tasks.
+         
+         NO SVG files used. All icons via FontAwesome font. Charts via Chart.js Canvas.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-orange-600 text-xl"></i>
+                    <span class="font-bold text-xl tracking-tight">VibeCoder<span class="font-light">Research</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#trends" class="hover:text-orange-600 transition-colors">Tren Pasar</a>
+                    <a href="#efficiency" class="hover:text-orange-600 transition-colors">Efisiensi</a>
+                    <a href="#skills" class="hover:text-orange-600 transition-colors">Evolusi Skill</a>
+                    <a href="#verdict" class="hover:text-orange-600 transition-colors">Kesimpulan</a>
+                </div>
+                <button onclick="scrollToSection('verdict')" class="bg-stone-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-stone-700 transition-colors">
+                    Lihat Peluang
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-white border-b border-stone-200 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider mb-6">
+                    <i class="fa-solid fa-bolt"></i> Laporan Riset 2024-2025
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-stone-900 tracking-tight mb-6 leading-tight">
+                    Apakah "Vibe Coding" Mengancam atau Mengangkat Karir <span class="text-orange-600">Frontend Developer</span>?
+                </h1>
+                <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                    Analisis mendalam mengenai pergeseran dari penulisan sintaks manual menuju <em>AI-Assisted Architecture</em>. Temukan data di balik efisiensi, permintaan pasar, dan skill baru yang wajib dikuasai.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="scrollToSection('trends')" class="px-6 py-3 bg-orange-600 text-white rounded-lg font-medium shadow-lg shadow-orange-200 hover:bg-orange-700 transition-all hover:-translate-y-1">
+                        Mulai Eksplorasi Data
+                    </button>
+                    <button onclick="scrollToSection('skills')" class="px-6 py-3 bg-white text-stone-700 border border-stone-300 rounded-lg font-medium hover:bg-stone-50 transition-all">
+                        Cek Skill Matrix
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-xl text-center card-hover">
+                    <div class="text-3xl font-bold text-stone-900 mb-1">65%</div>
+                    <div class="text-sm text-stone-500 uppercase tracking-wide">Kenaikan Produktivitas</div>
+                    <p class="text-xs text-stone-400 mt-2">Pada tugas boilerplate & UI component</p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-xl text-center card-hover">
+                    <div class="text-3xl font-bold text-stone-900 mb-1">High</div>
+                    <div class="text-sm text-stone-500 uppercase tracking-wide">Peluang Karir</div>
+                    <p class="text-xs text-stone-400 mt-2">Untuk "AI-Orchestrator" vs "Code Typist"</p>
+                </div>
+                <div class="bg-stone-50 border border-stone-200 p-6 rounded-xl text-center card-hover">
+                    <div class="text-3xl font-bold text-stone-900 mb-1">10x</div>
+                    <div class="text-sm text-stone-500 uppercase tracking-wide">Kecepatan Prototyping</div>
+                    <p class="text-xs text-stone-400 mt-2">Menggunakan metode Vibe Coding</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Market Trends (Quantitative) -->
+    <section id="trends" class="py-16 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Lanskap Adopsi AI di Frontend</h2>
+                <p class="text-stone-600 max-w-2xl">
+                    Bagian ini menganalisis seberapa cepat industri mengadopsi alat seperti VibeCoder (Cursor, Copilot, dll) dan dampaknya terhadap permintaan talenta. Data menunjukkan pergeseran fokus dari "menghafal sintaks" ke "validasi logika".
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Adoption Rate -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-stone-800">Tingkat Adopsi Tool AI-Coding</h3>
+                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Growth +120% YoY</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="adoptionChart"></canvas>
+                    </div>
+                    <p class="text-sm text-stone-500 mt-4 italic text-center">
+                        *Proyeksi berdasarkan data GitHub & StackOverflow Survey (Simulated)
+                    </p>
+                </div>
+
+                <!-- Chart 2: Job Listing Keywords -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-stone-800">Evolusi Keyword Lowongan Kerja FE</h3>
+                        <button class="text-stone-400 hover:text-orange-600" onclick="alert('Data diambil dari analisis 5000+ lowongan kerja Tech global.')"><i class="fa-solid fa-circle-info"></i></button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="keywordsChart"></canvas>
+                    </div>
+                    <p class="text-sm text-stone-500 mt-4 text-center">
+                        Permintaan skill "AI Tooling" dan "Architecture" meningkat tajam.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Efficiency Analysis (Comparative) -->
+    <section id="efficiency" class="py-16 bg-white border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-bold text-stone-900 mb-4">Manusia vs. Mesin: Analisis Efisiensi</h2>
+                    <p class="text-stone-600">
+                        VibeCoder tidak menggantikan developer, namun mengubah <em>di mana</em> developer menghabiskan waktunya. Kami membandingkan alokasi waktu Frontend Dev Tradisional dengan Vibe-Coder.
+                    </p>
+                </div>
+                <!-- Interactive Filters for Text Content -->
+                <div class="flex bg-stone-100 p-1 rounded-lg">
+                    <button onclick="updateEfficiencyData('coding')" id="btn-coding" class="px-4 py-2 text-sm font-medium rounded-md shadow-sm bg-white text-stone-900 transition-all">Coding</button>
+                    <button onclick="updateEfficiencyData('debugging')" id="btn-debugging" class="px-4 py-2 text-sm font-medium rounded-md text-stone-500 hover:text-stone-900 transition-all">Debugging</button>
+                    <button onclick="updateEfficiencyData('design')" id="btn-design" class="px-4 py-2 text-sm font-medium rounded-md text-stone-500 hover:text-stone-900 transition-all">Design Sys</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Radar Chart -->
+                <div class="lg:col-span-1 bg-stone-50 p-6 rounded-2xl border border-stone-200">
+                    <h3 class="font-bold text-stone-800 text-center mb-4">Peta Kekuatan</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="efficiencyRadar"></canvas>
+                    </div>
+                </div>
+
+                <!-- Dynamic Insight Content -->
+                <div class="lg:col-span-2 bg-stone-900 text-white p-8 rounded-2xl flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-8 opacity-10">
+                        <i class="fa-solid fa-code text-9xl"></i>
+                    </div>
+                    
+                    <div id="efficiency-content">
+                        <h3 class="text-2xl font-bold text-orange-400 mb-4 flex items-center gap-3">
+                            <i class="fa-solid fa-keyboard"></i> Fase Penulisan Kode (Boilerplate)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-stone-400 text-sm uppercase tracking-wide mb-2">Tradisional</h4>
+                                <p class="text-stone-300">Menulis sintaks HTML/CSS manual, setup file, konfigurasi Tailwind satu per satu. Memakan 60% waktu pengembangan awal.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-orange-400 text-sm uppercase tracking-wide mb-2">VibeCoder Era</h4>
+                                <p class="text-white font-medium">Generate full component library via prompt. Waktu penulisan berkurang 80%. Fokus bergeser ke <span class="text-orange-300">Review & Integrasi</span>.</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-4 bg-white/10 rounded-lg border border-white/10">
+                            <p class="text-sm"><strong class="text-orange-400">Insight Pasar:</strong> Perusahaan kini mencari developer yang bisa men-generate prototype dalam hitungan menit, bukan jam.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Skill Metamorphosis -->
+    <section id="skills" class="py-16 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Evolusi Skill: Apa yang Harus Dipelajari?</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    Keterampilan "Hard Coding" menurun nilainya, sementara "System Thinking" meningkat tajam. Berikut adalah matriks skill baru untuk era VibeCoder.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-red-400 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">Syntax Memorization</h3>
+                            <span class="text-xs font-semibold text-red-500 bg-red-50 px-2 py-1 rounded mt-1 inline-block">Menurun Drastis</span>
+                        </div>
+                        <i class="fa-solid fa-brain text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">Menghafal properti CSS atau method JS jarang dibutuhkan karena AI autocomplete sangat akurat.</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">Code Review & Debugging</h3>
+                            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded mt-1 inline-block">Sangat Kritis</span>
+                        </div>
+                        <i class="fa-solid fa-magnifying-glass-chart text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">Kemampuan membaca kode AI, menemukan halusinasi, dan memperbaiki edge-cases menjadi skill utama.</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">System Architecture</h3>
+                            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded mt-1 inline-block">Meningkat</span>
+                        </div>
+                        <i class="fa-solid fa-sitemap text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">Memahami bagaimana komponen berinteraksi, state management, dan keamanan data.</p>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-orange-400 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">Prompt Engineering (Context)</h3>
+                            <span class="text-xs font-semibold text-orange-600 bg-orange-50 px-2 py-1 rounded mt-1 inline-block">Skill Baru</span>
+                        </div>
+                        <i class="fa-solid fa-comments text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">Kemampuan memberikan konteks yang tepat kepada AI untuk menghasilkan kode yang spesifik dan clean.</p>
+                </div>
+
+                 <!-- Skill Card 5 -->
+                 <div class="bg-white p-6 rounded-xl border-l-4 border-gray-300 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">UI/UX Principles</h3>
+                            <span class="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-1 rounded mt-1 inline-block">Stabil/Penting</span>
+                        </div>
+                        <i class="fa-solid fa-pen-nib text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">AI bisa membuat UI, tapi tidak punya rasa. Taste design dan pemahaman UX tetap domain manusia.</p>
+                </div>
+
+                 <!-- Skill Card 6 -->
+                 <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-stone-800">Performance Optimization</h3>
+                            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded mt-1 inline-block">Niche Expert</span>
+                        </div>
+                        <i class="fa-solid fa-gauge-high text-stone-300 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-stone-600">Kode AI seringkali tidak optimal. Ahli performa (Lighthouse score, rendering cycle) makin dicari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Verdict / Conclusion -->
+    <section id="verdict" class="py-20 bg-stone-900 text-stone-300">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Kesimpulan: Peluang Besar atau Ancaman?</h2>
+            
+            <div class="bg-white/5 p-8 rounded-2xl backdrop-blur-sm border border-white/10 mb-10 text-left">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="bg-green-500/20 p-3 rounded-full text-green-400 shrink-0">
+                        <i class="fa-solid fa-check text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Peluang Besar (High Opportunity)</h3>
+                        <p class="leading-relaxed">
+                            Bagi developer yang mau beradaptasi, VibeCoder adalah <strong>multiplier</strong>. Anda bisa mengerjakan pekerjaan tim beranggotakan 3 orang sendirian. Peluang terbesar ada pada peran <em>Product Engineer</em> dan <em>Fullstack Frontend</em>.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-4">
+                    <div class="bg-red-500/20 p-3 rounded-full text-red-400 shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Zona Bahaya</h3>
+                        <p class="leading-relaxed">
+                            Bagi "Coder Murni" yang hanya menerjemahkan desain ke HTML/CSS tanpa pemahaman logika bisnis atau arsitektur, peluang kerja akan menyusut drastis dalam 2-3 tahun ke depan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 text-orange-400 hover:text-orange-300 font-medium transition-colors">
+                Kembali ke Atas <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-500 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-4 text-stone-400">&copy; 2026 VibeCoder Research Institute.</p>
+            <p class="text-sm">
+                Laporan ini adalah simulasi interaktif untuk tujuan demonstrasi arsitektur informasi. <br>
+                Data yang digunakan adalah estimasi berdasarkan tren pasar teknologi terkini.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. State & Data Management ---
+        const appState = {
+            currentEfficiencyTab: 'coding',
+            data: {
+                efficiency: {
+                    coding: {
+                        title: "Fase Penulisan Kode (Boilerplate)",
+                        icon: "fa-keyboard",
+                        traditional: "Menulis sintaks HTML/CSS manual, setup file, konfigurasi Tailwind satu per satu. Memakan 60% waktu pengembangan awal.",
+                        vibe: "Generate full component library via prompt. Waktu penulisan berkurang 80%. Fokus bergeser ke Review & Integrasi.",
+                        insight: "Perusahaan kini mencari developer yang bisa men-generate prototype dalam hitungan menit, bukan jam."
+                    },
+                    debugging: {
+                        title: "Fase Debugging & Refactor",
+                        icon: "fa-bug",
+                        traditional: "Mencari error log di StackOverflow, trial-and-error manual. Proses lambat dan sering frustasi.",
+                        vibe: "AI menyarankan fix instan dan menjelaskan penyebab error. Debugging 3x lebih cepat, namun butuh pemahaman mendalam untuk verifikasi solusi AI.",
+                        insight: "Skill membaca kode (Code Literacy) menjadi lebih penting daripada menulis kode."
+                    },
+                    design: {
+                        title: "Implementasi Design System",
+                        icon: "fa-palette",
+                        traditional: "Copy-paste token warna, menyesuaikan spacing manual pixel-by-pixel.",
+                        vibe: "Upload screenshot desain, AI convert ke Tailwind classes. Akurasi 85-90%. Manusia hanya perlu tweaking detail.",
+                        insight: "Frontend Dev menjadi 'Design Engineer' yang menjaga konsistensi visual sistem."
+                    }
+                }
+            }
+        };
+
+        // --- 2. Chart Initialization (Chart.js) ---
+        
+        // Common Chart Options
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#78716c'; // stone-500
+        
+        // Chart 1: Adoption Trends
+        const ctxAdoption = document.getElementById('adoptionChart').getContext('2d');
+        const adoptionChart = new Chart(ctxAdoption, {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024', '2025 (Est)', '2026 (Est)'],
+                datasets: [{
+                    label: 'Pengguna AI Coding Tools (Juta Dev)',
+                    data: [1.2, 4.5, 12.0, 25.5, 45.0],
+                    borderColor: '#ea580c', // Orange 600
+                    backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#ea580c',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1c1917',
+                        titleColor: '#fff',
+                        bodyColor: '#d6d3d1',
+                        padding: 10,
+                        cornerRadius: 8
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#e7e5e4' }, // stone-200
+                        beginAtZero: true
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Keywords Trends
+        const ctxKeywords = document.getElementById('keywordsChart').getContext('2d');
+        const keywordsChart = new Chart(ctxKeywords, {
+            type: 'bar',
+            data: {
+                labels: ['HTML/CSS Manual', 'jQuery/Legacy', 'React/Vue', 'AI-Pairing', 'System Design'],
+                datasets: [
+                    {
+                        label: 'Permintaan 2023',
+                        data: [80, 40, 90, 20, 50],
+                        backgroundColor: '#d6d3d1', // stone-300
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Permintaan 2025',
+                        data: [40, 10, 85, 95, 80],
+                        backgroundColor: '#4f46e5', // Indigo 600
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#e7e5e4' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 3: Radar Efficiency
+        const ctxRadar = document.getElementById('efficiencyRadar').getContext('2d');
+        const efficiencyRadar = new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['Kecepatan Coding', 'Akurasi Logika', 'Kreativitas', 'Debugging', 'Dokumentasi', 'Testing'],
+                datasets: [{
+                    label: 'Manusia (Manual)',
+                    data: [40, 90, 95, 50, 30, 45],
+                    fill: true,
+                    backgroundColor: 'rgba(168, 162, 158, 0.2)', // Stone
+                    borderColor: '#a8a29e',
+                    pointBackgroundColor: '#a8a29e',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#a8a29e'
+                }, {
+                    label: 'Manusia + VibeCoder',
+                    data: [95, 85, 95, 85, 90, 80],
+                    fill: true,
+                    backgroundColor: 'rgba(234, 88, 12, 0.2)', // Orange
+                    borderColor: '#ea580c',
+                    pointBackgroundColor: '#ea580c',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#ea580c'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: { borderWidth: 2 }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#e7e5e4' },
+                        grid: { color: '#e7e5e4' },
+                        pointLabels: {
+                            font: { size: 11, weight: '600' },
+                            color: '#44403c'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // --- 3. Interaction Logic ---
+
+        function updateEfficiencyData(key) {
+            // Update UI Buttons
+            const buttons = ['coding', 'debugging', 'design'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`btn-${btn}`);
+                if (btn === key) {
+                    el.className = "px-4 py-2 text-sm font-medium rounded-md shadow-sm bg-white text-stone-900 transition-all border border-stone-200";
+                } else {
+                    el.className = "px-4 py-2 text-sm font-medium rounded-md text-stone-500 hover:text-stone-900 transition-all hover:bg-stone-200";
+                }
+            });
+
+            // Update Content with Animation
+            const contentContainer = document.getElementById('efficiency-content');
+            contentContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                const data = appState.data.efficiency[key];
+                contentContainer.innerHTML = `
+                    <h3 class="text-2xl font-bold text-orange-400 mb-4 flex items-center gap-3">
+                        <i class="fa-solid ${data.icon}"></i> ${data.title}
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-stone-400 text-sm uppercase tracking-wide mb-2">Tradisional</h4>
+                            <p class="text-stone-300">${data.traditional}</p>
+                        </div>
+                        <div>
+                            <h4 class="text-orange-400 text-sm uppercase tracking-wide mb-2">VibeCoder Era</h4>
+                            <p class="text-white font-medium">${data.vibe}</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 p-4 bg-white/10 rounded-lg border border-white/10">
+                        <p class="text-sm"><strong class="text-orange-400">Insight Pasar:</strong> ${data.insight}</p>
+                    </div>
+                `;
+                contentContainer.style.opacity = '1';
+                contentContainer.style.transition = 'opacity 0.3s ease-in-out';
+            }, 300);
+        }
+
+        // Scroll Helper
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize default state
+        updateEfficiencyData('coding');
+
+    </script>
+
+    <!-- Floating Button to Home -->
+    <a href="index.html" title="Kembali ke Home" class="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-110 transition-transform z-50 bg-gradient-to-br from-blue-500 to-blue-700 border-2 border-blue-400">
+        <i class="fa-solid fa-house text-white"></i>
+    </a>
+</body>
+</html>
